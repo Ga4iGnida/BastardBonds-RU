@@ -1,0 +1,158 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using UnityEngine;
+
+public static class Russian {
+    static Dictionary<int,string[]> originals = new Dictionary<int,string[]>();
+    static bool enabled=PlayerPrefs.GetInt("BBRU.Language",1)!=0;
+    public static void Menu(){
+        if(!Alphabet.Current)return;
+        var area=new Rect(18,Screen.height-78,260,40);
+        bool clicked=GUI.Button(area,"",GUIStyle.none);
+        if(Event.current.type==EventType.Repaint){
+            var font=Alphabet.Current;
+            float x=area.x;
+            float y=area.y+(area.Contains(Event.current.mousePosition)?2:5);
+            foreach(char ch in (enabled?"English (F2)":"Русский (F2)")){
+                CharacterInfo c;
+                if(ch==' '){x+=12;continue;}
+                if(font.GetCharacterInfo(ch,out c)){
+                    GUI.DrawTextureWithTexCoords(new Rect(x,y,c.vert.width*2,-c.vert.height*2),font.material.mainTexture,c.uv);
+                    x+=c.width*2;
+                }
+            }
+        }
+        if(clicked ||
+           Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.F2){
+            Switch();
+        }
+    }
+    public static void Switch(){
+            enabled=!enabled;
+            PlayerPrefs.SetInt("BBRU.Language",enabled?1:0);
+            PlayerPrefs.Save();
+            Application.LoadLevel(Application.loadedLevel);
+    }
+    public static string Prepare(string s){
+        try{return Translate(s);}catch(Exception e){Debug.LogWarning(e.Message);return s;}
+    }
+    // Keys contain the FNV-1a of the first five characters, length and
+    // full hash. This keeps English game scripts out of the release.
+    sealed class Entry {
+        public int length;
+        public ulong hash;
+        public string value;
+    }
+    static readonly Dictionary<ulong,Entry> exact=new Dictionary<ulong,Entry>();
+    static readonly Dictionary<ulong,List<Entry>> phrases=new Dictionary<ulong,List<Entry>>();
+    static readonly Dictionary<string,string> cache=new Dictionary<string,string>();
+    static bool loaded;
+    static void Load(){
+        foreach(string row in File.ReadAllLines(Application.dataPath+"/Managed/BBRussian.tsv",System.Text.Encoding.UTF8)){
+            var p=row.Split('\t');
+            if(p.Length<4)continue;
+            var k=p[0].Split(':');
+            if(k.Length!=3)continue;
+            var e=new Entry();
+            e.hash=Convert.ToUInt64(k[2],16);
+            e.length=Int32.Parse(k[1]);
+            e.value=p[1].Replace("\\n","\n");
+            exact[e.hash]=e;
+            if(p[3]!="F" || e.length<5)continue;
+            ulong prefix=Convert.ToUInt64(k[0],16);
+            List<Entry> group;
+            if(!phrases.TryGetValue(prefix,out group))phrases[prefix]=group=new List<Entry>();
+            group.Add(e);
+        }
+        foreach(var group in phrases.Values)
+            group.Sort(delegate(Entry a,Entry b){return b.length.CompareTo(a.length);});
+        loaded=true;
+    }
+    static ulong Hash(string s,int from,int count){
+        ulong h=14695981039346656037UL;
+        for(int i=from;i<from+count;i++)h=unchecked((h^s[i])*1099511628211UL);
+        return h;
+    }
+    static bool Word(char c){return c>='a' && c<='z' || c>='0' && c<='9';}
+    static string Lookup(string s){
+        var b=new System.Text.StringBuilder(s.Length);
+        int[] offsets=new int[s.Length+1];
+        for(int i=0;i<s.Length;i++){
+            char c=s[i];
+            if(Char.IsWhiteSpace(c)){
+                if(b.Length==0 || b[b.Length-1]==' ')continue;
+                c=' ';
+            }
+            offsets[b.Length]=i;
+            b.Append(c>='A' && c<='Z'?(char)(c+32):c);
+        }
+        string n=b.ToString().TrimEnd();
+        if(n.Length<2)return s;
+        offsets[n.Length]=s.TrimEnd().Length;
+        Entry hit;
+        if(exact.TryGetValue(Hash(n,0,n.Length),out hit) && hit.length==n.Length)
+            return s.Substring(0,offsets[0])+hit.value+s.Substring(offsets[n.Length]);
+        var output=new System.Text.StringBuilder();
+        int last=0;
+        for(int i=0;i<n.Length;){
+            if(n[i]==' ' || (i>0 && Word(n[i-1]) && Word(n[i]))){i++;continue;}
+            List<Entry> candidates;
+            Entry match=null;
+            if(i+5<=n.Length && phrases.TryGetValue(Hash(n,i,5),out candidates)){
+                foreach(var e in candidates){
+                    int end=i+e.length;
+                    if(end>n.Length || (end<n.Length && Word(n[end-1]) && Word(n[end])))continue;
+                    if(Hash(n,i,e.length)==e.hash){match=e;break;}
+                }
+            }
+            if(match==null){
+                int end=i;
+                while(end<n.Length && Word(n[end]))end++;
+                if(end>i && (i==0 || ", \n(:/+-".IndexOf(n[i-1])>=0)
+                    && (end==n.Length || " :/),+-".IndexOf(n[end])>=0)
+                    && (s.IndexOf('\n')>=0 || s.IndexOf(':')>=0 || s.IndexOf('+')>=0 || s.IndexOf('/')>=0)
+                    && exact.TryGetValue(Hash(n,i,end-i),out hit) && hit.length==end-i)match=hit;
+            }
+            if(match==null){i++;continue;}
+            output.Append(s,last,offsets[i]-last);
+            output.Append(match.value);
+            i+=match.length;
+            last=offsets[i];
+        }
+        if(last==0)return s;
+        string res=output.Append(s,last,s.Length-last).ToString();
+        if(res.Length>1 && res[0]=='"' && (res.EndsWith("»") || res.EndsWith("».") || res.EndsWith("»!") || res.EndsWith("»?") || res.IndexOf("».")>=0 && res.IndexOf('«')<0))res="«"+res.Substring(1);
+        if(res.Length>1 && res.IndexOf('«')>=0 && (res.EndsWith("?\"") || res.EndsWith("!\"") || res.EndsWith(".\"")))res=res.Substring(0,res.Length-1)+"»";
+        return res;
+    }
+    public static string Translate(string s){
+        if(!enabled || String.IsNullOrEmpty(s))return s;
+        bool latin=false;
+        for(int i=0;i<s.Length;i++)if((s[i]>='a' && s[i]<='z') || (s[i]>='A' && s[i]<='Z')){latin=true;break;}
+        if(!latin)return s;
+        if(!loaded)Load();
+        string value;
+        if(cache.TryGetValue(s,out value))return value;
+        if(cache.Count>=4096)cache.Clear();
+        return cache[s]=Lookup(s);
+    }
+    public static string Get(TextMesh mesh){
+        string s=mesh.text;
+        string[] pair;
+        return originals.TryGetValue(mesh.GetInstanceID(),out pair) && pair[1]==s ? pair[0] : s;
+    }
+    public static void Set(TextMesh mesh,string s){
+        try {
+            Alphabet.Extend(mesh.font);
+            string ru=Translate(s);
+            int id=mesh.GetInstanceID();
+            if(s!=ru){
+                originals[id]=new string[]{s,ru};
+            } else originals.Remove(id);
+            mesh.text=ru;
+
+        } catch(Exception e){Debug.LogWarning(e.Message); mesh.text=s;}
+    }
+}
+

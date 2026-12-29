@@ -1,0 +1,6 @@
+*.tmp
+*.bak
+*.log
+*.bbru-*
+BB_Data/
+Save/
