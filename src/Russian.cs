@@ -7,6 +7,7 @@ public static class Russian {
     static Dictionary<int,string[]> originals = new Dictionary<int,string[]>();
     static bool enabled=PlayerPrefs.GetInt("BBRU.Language",1)!=0;
     public static void Menu(){
+        EnsureAtlasPatched();
         if(!Alphabet.Current)return;
         var area=new Rect(18,Screen.height-78,260,40);
         bool clicked=GUI.Button(area,"",GUIStyle.none);
@@ -227,7 +228,127 @@ public static class Russian {
         dst.Apply(false);
         return dst;
     }
+    static Dictionary<int,Texture> origAtlasMats = new Dictionary<int,Texture>();
+    static Dictionary<int,Texture2D> ruAtlasByTex = new Dictionary<int,Texture2D>();
+    static int lastAtlasLevel = -999;
+    static bool lastAtlasEnabled;
+    static float nextAtlasScan;
+    static int atlasScansLeft;
+    static void EnsureAtlasPatched(){
+        try{
+            int lvl=Application.loadedLevel;
+            if(lvl!=lastAtlasLevel || enabled!=lastAtlasEnabled){
+                lastAtlasLevel=lvl; lastAtlasEnabled=enabled;
+                atlasScansLeft=6; nextAtlasScan=0f;
+            }
+            if(atlasScansLeft<=0 || Time.realtimeSinceStartup<nextAtlasScan)return;
+            nextAtlasScan=Time.realtimeSinceStartup+0.6f;
+            atlasScansLeft--;
+            UnityEngine.Object[] objs=Resources.FindObjectsOfTypeAll(typeof(Material));
+            bool hasUi=false, hasWorld=false, has128=false;
+            string helpDir=Path.Combine(Application.dataPath,"Managed/BBRU_Help");
+            string pUi=Path.Combine(helpDir,"BBRU_Atlas.png");
+            string pW=Path.Combine(helpDir,"BBRU_Atlas4.png");
+            string p128=Path.Combine(helpDir,"BBRU_Atlas128.png");
+            for(int i=0;i<objs.Length;i++){
+                Material m=objs[i] as Material;
+                if(m==null || m.mainTexture==null)continue;
+                int id=m.GetInstanceID();
+                Texture orig;
+                if(!origAtlasMats.TryGetValue(id,out orig)){
+                    Texture t=m.mainTexture;
+                    if(m.name=="Hidden/BlitCopy" || t.name!="atlas0")continue;
+                    bool okSz=(t.width==1024 && t.height==1024)||(t.width==2048 && t.height==2048)||(t.width==128 && t.height==128);
+                    if(!okSz)continue;
+                    orig=t;
+                    origAtlasMats[id]=orig;
+                }
+                if(!enabled){
+                    if(m.mainTexture!=orig)m.mainTexture=orig;
+                    continue;
+                }
+                int mode=orig.width==1024?0:(orig.width==2048?1:2);
+                int tid=orig.GetInstanceID();
+                Texture2D patched;
+                if(!ruAtlasByTex.TryGetValue(tid,out patched)){
+                    string pp=mode==0?pUi:(mode==1?pW:p128);
+                    if(File.Exists(pp)) patched=BuildPatchedAtlas(orig,pp,mode);
+                    ruAtlasByTex[tid]=patched;
+                }
+                if(patched!=null){
+                    if(mode==0) hasUi=true; else if(mode==1) hasWorld=true; else has128=true;
+                    if(m.mainTexture!=patched) m.mainTexture=patched;
+                }
+            }
+            if(!enabled || (hasUi && hasWorld && has128)) atlasScansLeft=0;
+        }catch(Exception e){Debug.LogWarning(e.Message);}
+    }
+    static void ClearTopRect(Color32[] dp,int W,int H,int x1,int y1,int x2,int y2){
+        for(int y=y1;y<y2;y++){
+            int row=(H-1-y)*W;
+            for(int x=x1;x<x2;x++) dp[row+x]=new Color32(0,0,0,0);
+        }
+    }
+    // mode: 0 = sharedassets0 UI atlas0 (1024->2048), 1 = world atlas0 (2048), 2 = sharedassets1 small atlas0 (128->256)
+    static Texture2D BuildPatchedAtlas(Texture orig,string patchPath,int mode){
+        int W=mode==2?256:2048, H=mode==2?256:2048;
+        RenderTexture rt=RenderTexture.GetTemporary(W,H,0,RenderTextureFormat.ARGB32);
+        FilterMode prevF=orig.filterMode;
+        orig.filterMode=FilterMode.Point;
+        Graphics.Blit(orig,rt);
+        orig.filterMode=prevF;
+        RenderTexture prevRt=RenderTexture.active;
+        RenderTexture.active=rt;
+        Texture2D dst=new Texture2D(W,H,TextureFormat.ARGB32,false);
+        dst.ReadPixels(new Rect(0,0,W,H),0,0);
+        RenderTexture.active=prevRt;
+        RenderTexture.ReleaseTemporary(rt);
+        Texture2D patch=new Texture2D(2,2,TextureFormat.ARGB32,false);
+        patch.LoadImage(File.ReadAllBytes(patchPath));
+        if(patch.width==W && patch.height==H){
+            Color32[] dp=dst.GetPixels32();
+            Color32[] pp=patch.GetPixels32();
+            // Verify exact target atlas pixel signature so unrelated atlas0 textures are NEVER touched!
+            if(mode==0){
+                Color32 s=dp[(H-1-8*2)*W + 930*2]; // blue EXIT badge interior in sharedassets0 atlas0
+                if(!(s.b>150 && s.r<100)){
+                    UnityEngine.Object.Destroy(patch); UnityEngine.Object.Destroy(dst); return null;
+                }
+                ClearTopRect(dp,W,H,912*2,0,928*2,15*2);
+            } else if(mode==1){
+                Color32 s=dp[(H-1-1837)*W + 84]; // cyan EXIT diamond apex in world atlas0
+                if(!(s.b>150 && s.g>110 && s.r<100)){
+                    UnityEngine.Object.Destroy(patch); UnityEngine.Object.Destroy(dst); return null;
+                }
+                ClearTopRect(dp,W,H,74,1842,94,1849);
+                ClearTopRect(dp,W,H,113,1842,134,1849);
+                ClearTopRect(dp,W,H,1403,1658,1412,1679);
+                ClearTopRect(dp,W,H,1403,1697,1412,1718);
+            } else {
+                Color32 s=dp[(H-1-10*2)*W + 25*2]; // gold-brown LOCK badge in sharedassets1 128x128 atlas0
+                if(!(s.r>120 && s.g>80 && s.b<100)){
+                    UnityEngine.Object.Destroy(patch); UnityEngine.Object.Destroy(dst); return null;
+                }
+                ClearTopRect(dp,W,H,17*2,5*2,37*2,12*2);
+                ClearTopRect(dp,W,H,82*2,70*2,103*2,77*2);
+                ClearTopRect(dp,W,H,15*2,24*2,23*2,42*2);
+                ClearTopRect(dp,W,H,46*2,24*2,54*2,42*2);
+                ClearTopRect(dp,W,H,44*2,99*2,52*2,118*2);
+            }
+            for(int i=0;i<pp.Length;i++){
+                if(pp[i].a>0) dp[i]=pp[i];
+            }
+            dst.SetPixels32(dp);
+        }
+        UnityEngine.Object.Destroy(patch);
+        dst.filterMode=FilterMode.Point;
+        dst.wrapMode=TextureWrapMode.Clamp;
+        dst.hideFlags=HideFlags.HideAndDontSave;
+        dst.Apply(false);
+        return dst;
+    }
     public static void AttachMapLabels(MeshFilter mf){
+        EnsureAtlasPatched();
         try{
             if(!enabled || mf==null || mf.sharedMesh==null)return;
             string p=Path.Combine(Path.Combine(Application.dataPath,"Managed/BBRU_Help"),"BB_Lukatt_LABELS.png");
@@ -276,9 +397,12 @@ public static class Russian {
             enabled=!enabled;
             PlayerPrefs.SetInt("BBRU.Language",enabled?1:0);
             PlayerPrefs.Save();
+            lastAtlasLevel=-999;
+            EnsureAtlasPatched();
             Application.LoadLevel(Application.loadedLevel);
     }
     public static string Prepare(string s){
+        EnsureAtlasPatched();
         try{return Translate(s);}catch(Exception e){Debug.LogWarning(e.Message);return s;}
     }
     // Keys contain the FNV-1a of the first five characters, length and
