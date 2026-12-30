@@ -18,25 +18,25 @@
 
 ---
 
-## Что нового в [1.0.2](https://github.com/Ga4iGnida/BastardBonds-RU/releases/tag/v1.0.2)
+## Что нового в [1.0.3](https://github.com/Ga4iGnida/BastardBonds-RU/releases/tag/v1.0.3)
 
-Это техническое обновление. GitHub Actions теперь собирает из исходников и библиотеку перевода, и оба установщика. В релизе появился файл SHA-256 для проверки архива. Текст перевода, шрифты и графика остались такими же, как в 1.0.1.
+**Важное исправление для `2560×1440` и других разрешений, отличных от `1280×720`:** исправлен клик по слотам сохранений и загрузки (`LoadFiles` / `SaveFiles`) и попадание мыши в камере на картах. Раньше координаты `Input.mousePosition` пересчитывались в `1280×720` даже перед `Camera.ScreenPointToRay`, из-за чего удержание клика по слоту могло не срабатывать. Теперь `Camera.ScreenPointToRay` получает настоящие физические пиксели экрана.
 
-**Если 1.0.1 уже работает, обновляться необязательно.** Для установки скачайте [BastardBonds-RU-1.0.2.zip](https://github.com/Ga4iGnida/BastardBonds-RU/releases/download/v1.0.2/BastardBonds-RU-1.0.2.zip), распакуйте его и запустите `Install.exe`. В разделе **Assets** выбирайте ZIP с названием русификатора. Файлы **Source code** предназначены для самостоятельной сборки.
+Для установки скачайте [BastardBonds-RU-1.0.3.zip](https://github.com/Ga4iGnida/BastardBonds-RU/releases/download/v1.0.3/BastardBonds-RU-1.0.3.zip), распакуйте его и запустите `Install.exe` (при обновлении с `1.0.0–1.0.2` сначала удалите старую версию через `Uninstall.cmd`). В разделе **Assets** выбирайте ZIP с названием русификатора. Файлы **Source code** предназначены для самостоятельной сборки.
 
 <details>
-<summary>Как проверить архив 1.0.2 в Windows</summary>
+<summary>Как проверить архив 1.0.3 в Windows</summary>
 
 Откройте PowerShell в папке с загруженным архивом и выполните команду
 
 ```powershell
-Get-FileHash .\BastardBonds-RU-1.0.2.zip -Algorithm SHA256
+Get-FileHash .\BastardBonds-RU-1.0.3.zip -Algorithm SHA256
 ```
 
-Сравните значение `Hash` с [контрольной суммой](https://github.com/Ga4iGnida/BastardBonds-RU/releases/download/v1.0.2/BastardBonds-RU-1.0.2.zip.sha256). Регистр букв не важен.
+Сравните значение `Hash` с [контрольной суммой](https://github.com/Ga4iGnida/BastardBonds-RU/releases/download/v1.0.3/BastardBonds-RU-1.0.3.zip.sha256). Регистр букв не важен.
 
 ```text
-ada148bc89de01c0746e197c082871eed90a802a508f55f812dd7734b0744c86
+2a1de7f662de696bc71d7d21fd0ac58855bced995e9a98a25cf133dc83668bde
 ```
 
 Если значения различаются, скачайте архив заново перед установкой.
@@ -163,6 +163,8 @@ Build.cmd "C:\Program Files (x86)\Steam\steamapps\common\Bastard Bonds"
 ---
 
 ## История версий
+
+- **[v1.0.3](https://github.com/Ga4iGnida/BastardBonds-RU/releases/tag/v1.0.3)** — сохранены физические пиксели мыши для `Camera.ScreenPointToRay`: исправлен выбор/загрузка слотов сохранений и клики камерой на картах в `2560×1440` и других разрешениях, отличных от `1280×720`.
 
 - **[v1.0.2](https://github.com/Ga4iGnida/BastardBonds-RU/releases/tag/v1.0.2)** — автоматическая сборка библиотеки и установщиков из исходников, проверка совместимости и публикация ZIP с SHA-256 по тегу.
 
