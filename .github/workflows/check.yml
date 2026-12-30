@@ -37,6 +37,19 @@ jobs:
           "VERSION=$version" >> $env:GITHUB_ENV
       - name: Validate dictionary and graphics
         run: python ci/check.py
+      - name: Read known Steam-reference build for compatibility comparison
+        uses: actions/checkout@v6
+        with:
+          ref: 81d4a15f82b3e0fef7c4ecae9202925733eb7881
+          path: baseline
+          sparse-checkout: |
+            /BBRussian.dll
+            /src/*.cs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Compile BBRussian.dll without game files and check compatibility
+        shell: pwsh
+        run: .\ci\runtime.ps1
       - name: Compile both installers and test the dictionary engine
         shell: pwsh
         run: |
