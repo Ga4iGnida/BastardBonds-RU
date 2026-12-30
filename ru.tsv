@@ -60,11 +60,11 @@ ed7580936bf3417a:9:3c32a83da50b7870	Кольцо настроения	items	F	ma
 349c05befe6e2475:12:1d110f48718710b9	Вечный анкх	items	F	manual
 19635a4f538d2a6c:13:2321706326be4cd5	Шёлковые бриджи	items	F	manual
 9bbcfbada7e991b9:10:306c768b190e773b	Трусы с шипами	items	F	manual
-0eb55b727247ac8f:11:5416766c2078241b	Латные набедренники	items	F	manual
+0eb55b727247ac8f:11:5416766c2078241b	Набедренники	items	F	manual
 fda90e4e16a0fe03:13:e382dfa98d68c0eb	Латная кираса	items	F	manual
 a49342b2c7e1298f:12:245ea3e5307d5f51	Кожаная сбруя	items	F	manual
 98402f4ddde82f87:10:84de1fbad0920b93	Плюшевый жилет	items	F	manual
-dd7538df3bd9d9ef:12:03703c1abd3893ca	Мистические стринги	items	F	manual
+dd7538df3bd9d9ef:12:03703c1abd3893ca	Маг. стринги	items	F	manual
 ea9cefb6d38904fc:19:caf2282d563f2a57	Магнитный гульфик	items	F	manual
 6d588f8e1ddbb823:12:22223170b3f628c9	Удобные труселя	items	F	manual
 b9057fe22805052d:15:0eafe1d7dec07436	Мешок для задницы	items	F	manual
@@ -81,21 +81,21 @@ f9467d246d892133:15:b48047af4b2d0a63	Штаны защитника	items	F	manua
 c6789a2451172266:14:ddf5dd3209607b31	Милые трусики	items	F	manual
 0a5d2eff9487e22d:15:ddb20434584e5562	Объятия Назара	items	F	manual
 e676040da7728b23:13:503bb55967df440f	Священная ветвь	items	F	manual
-4d411d7b4e57c5f8:15:111e2e793648ae51	Латы «Песочные часы»	items	F	manual
+4d411d7b4e57c5f8:15:111e2e793648ae51	Латы с талией	items	F	manual
 d42a85cd5a2c6c14:12:525feea4d7c7d230	Старинная лампа	items	F	manual
 d42a85cd5a2c6c14:15:15ae352b0c4d9af7	Старинный кубок	items	F	manual
 d42a85cd5a2c6c14:13:40df3cc13f0b2b34	Старинные монеты	items	F	manual
 c92d7bbcc1fbf8f6:13:bb08039dcb6a5dbf	Душа убийцы	items	F	manual
 67e69d5e4a29c2bc:14:01a487830c911f39	Звериный обсидиан	items	F	manual
-99d935824b46b08c:13:f62fd169ebe52507	Латы «Крыло нетопыря»	items	F	manual
+99d935824b46b08c:13:f62fd169ebe52507	Крылатые латы	items	F	manual
 f34394f67ee23260:12:ea61b3eba264e6ea	Обсидиановая рука	items	F	manual
 f34394f67ee23260:12:48966cebd7727a8c	Обсидиановая нога	items	F	manual
-f34394f67ee23260:13:3b8c609b72a39752	Обсидиановая голова	items	F	manual
+f34394f67ee23260:13:3b8c609b72a39752	Голова (обсид.)	items	F	manual
 f34394f67ee23260:13:2c6deb1170f5361b	Обсидиановое крыло	items	F	manual
 6707550a53f8ab6c:13:b96a403d193585c8	Безногий дьявол	items	F	manual
-8950caf3060a579c:14:ae5faf8dbbcca1eb	Батон как настоящий	items	F	manual
-8950caf3060a579c:18:02e7b7843f0ea1d7	Котлета как настоящая	items	F	manual
-8950caf3060a579c:15:a594d854db5e737f	Пирог как настоящий	items	F	manual
+8950caf3060a579c:14:ae5faf8dbbcca1eb	Муляж батона	items	F	manual
+8950caf3060a579c:18:02e7b7843f0ea1d7	Муляж котлеты	items	F	manual
+8950caf3060a579c:15:a594d854db5e737f	Муляж пирога	items	F	manual
 84cb3976087d2fd9:12:eca79bfb60d723cb	Дьявол Адонис	items	F	manual
 4e587ec80fedd333:14:489b1db2fea59af2	Душа наёмника	items	F	manual
 aabe362250e8c5ee:13:f091ee8b8826b52d	Душа стража	items	F	manual
@@ -106,7 +106,7 @@ f991b6a51d4e5638:11:35620ddcb96441ec	Душа богомола	items	F	manual
 fed9544c9b365732:9:233a97f60e56cd0d	Душа осы	items	F	manual
 0d558292ed4fdc7a:13:b6912104a29e5319	Душа горы	items	F	manual
 4339fc8ab21c9b4a:10:5810b710aeee3831	Душа искры	items	F	manual
-aba8dbd5f0cbc405:19:ac29ea99972939fb	Сверкающий обсидиан	items	F	manual
+aba8dbd5f0cbc405:19:ac29ea99972939fb	Блест. обсидиан	items	F	manual
 3b6db1d38338df9d:15:0a066f6bae958d84	Зубчатый обсидиан	items	F	manual
 0610a14c9ee40a28:13:1e7af387b43d6c45	Тёплый обсидиан	items	F	manual
 d028cb7d1fa5dbb3:13:86e8dc89d5db4966	Жабий обсидиан	items	F	manual
@@ -126,11 +126,11 @@ c9c07c0d9669f4e2:17:552479f75991e8b3	Освящённые камни	items	F	man
 9dfb3262c88fa323:16:5d2386db3e39f73a	Кривой безоар	items	F	manual
 32bc802977d505fd:12:8d1eb64b63f02bde	Большой безоар	items	F	manual
 4087af5ec4e263f6:13:9e22d2a8b0bfcc70	Безоаровая пряжка	items	F	manual
-4087af5ec4e263f6:11:2788ec71e3739e9e	Перстень с безоаром	items	F	manual
+4087af5ec4e263f6:11:2788ec71e3739e9e	Кольцо с безоаром	items	F	manual
 1d24a1564f1dbc3a:11:53331a1bd911a0d3	Ключ Фрико	items	F	manual
 e761d4afb3f503c6:13:4bdc4cf5f7af8e70	Ключ прораба	items	F	manual
 03837ab6e1558e4d:10:2c4a726543009b51	Ключ Логуса	items	F	manual
-dd24613f978fda8b:15:3d5d030db302614b	Крендель с горчицей	items	F	manual
+dd24613f978fda8b:15:3d5d030db302614b	Горчичн. крендель	items	F	manual
 c8bf1e4663d4aafa:13:e454296e38fc5e71	Жареная курица	items	F	manual
 4b6ec014336572b5:15:db39f30c539fccae	Киш лорен	items	F	manual
 eab54c294e437e4f:14:a91838e6d9fa25dc	Рибай на гриле	items	F	manual
@@ -138,28 +138,28 @@ eab54c294e437e4f:14:a91838e6d9fa25dc	Рибай на гриле	items	F	manual
 4dfce18220e70288:10:f627d70f4d7bb2ec	Сэндвич с беконом	items	F	manual
 8b07644672a64103:12:b28425c8cf918827	Сытный чили	items	F	manual
 4b31e1abbc4aa3dc:14:ea81b2a613240e76	Пресный гриб	items	F	manual
-ee7f9aad45ca109e:10:07613a75e03469a5	Выдохшаяся медовуха	items	F	manual
+ee7f9aad45ca109e:10:07613a75e03469a5	Выдохш. медовуха	items	F	manual
 d10969c8e668517e:11:806c82bdc61e9a9c	Сухой крендель	items	F	manual
-e0dd1460de37b324:14:9eb6c4ecce3ba825	Размокший бутерброд	items	F	manual
+e0dd1460de37b324:14:9eb6c4ecce3ba825	Мокрый сэндвич	items	F	manual
 d1096dc8e668584a:10:e6f13c6df30f2924	Сухая индейка	items	F	manual
 4b31e1abbc4aa3dc:10:b3df93727b315ab3	Пресный суп	items	F	manual
 82e3db763702dff1:12:471e61930e8e7b42	Резиновый киш	items	F	manual
 a628f36945784474:10:fd4d9c4991780d17	Чёрствая корка	items	F	manual
 b8ff66e228006f04:11:e0ba965916c884fe	Горелый стейк	items	F	manual
-fcd500563d7a36cf:15:de542e0772aa1c7f	Свежий хлеб на закваске	items	F	manual
+fcd500563d7a36cf:15:de542e0772aa1c7f	Свежий хлеб	items	F	manual
 e22cf37c2559a685:8:25100d7d4f4bc43c	Чиабатта	items	F	manual
 718ba7bb77da1ff2:13:3a7d4404f407884c	Миндальное печенье	items	F	manual
 ced973885856e206:13:2a661d3d6abd420c	Белый трюфель	items	F	manual
 39266011a46e5faf:13:034e589fe0b3c013	Малиновый чай	items	F	manual
-21372cafd3ebd5bf:16:94e605956bbeb659	Обед из четырёх блюд	items	F	manual
+21372cafd3ebd5bf:16:94e605956bbeb659	Обед из 4 блюд	items	F	manual
 4b5dd0abbc6fc1e4:19:c2896180cce7934a	Торт «Чёрный лес»	items	F	manual
-866f77223bdfd7be:13:a7fc132b8c9cf52a	Мармеладный изумруд	items	F	manual
+866f77223bdfd7be:13:a7fc132b8c9cf52a	Желе-изумруд	items	F	manual
 6f5598d3a09a6ceb:9:967ac1aef56ad2d7	Сердечко с джемом	items	F	manual
 ff83ec937662fa83:10:61b72f9f579ab325	Сочный кекс	items	F	manual
 6ed8a9c3c28f792b:15:703fafed3ab2aa3b	Горький гриб	items	F	manual
 26ca6572af85495d:14:42c27278653b5c81	Нежный трюфель	items	F	manual
 d6104d9eeab25a28:11:4c38d82417939737	Свежий лагер	items	F	manual
-f4bdc6936faf5bbe:12:556d44e1cea0f26a	Сэндвич «Монте-Кристо»	items	F	manual
+f4bdc6936faf5bbe:12:556d44e1cea0f26a	Монте-Кристо	items	F	manual
 b5c7ba9ed9150b35:14:27dc58aabb2ce420	Сливочная похлёбка	items	F	manual
 ff83ec937662fa83:15:f86137b7b2b12263	Кукурузный хлеб	items	F	manual
 b48f1d1dfddf28b4:12:a95f5402a6e752f2	Тушёная утка	items	F	manual
@@ -175,7 +175,7 @@ f0982cd617bc754b:11:109bf6740295c4a0	Стекляшка	items	F	manual
 3dc94a19365b10ec:3:3dc94a19365b10ec	Ключ	items	F	manual
 00e4f72a0143290d:13:901cda6982159a5c	Потускневший ключ	items	F	manual
 51f28ccee4ed1ce9:9:5bf5f41f40960d06	Золотой замок	items	F	manual
-a4dc296a4ba430e5:12:808f3b1ad01b7a3d	Средство от ржавчины	items	F	manual
+a4dc296a4ba430e5:12:808f3b1ad01b7a3d	Антиржавчина	items	F	manual
 51ab6475ebc53eae:13:78558076b2bb0c9b	Тонкая проволока	items	F	manual
 7629ee7600f6f691:16:d6c00226070aaef3	Пустая батарея	items	F	manual
 26ca6572af85495d:14:f4ef47e5af472c6d	Гладкий подшипник	items	F	manual
@@ -184,12 +184,12 @@ f96501a51d27e7be:15:6f1180fbfeedef4e	Хранилище маны	items	F	manual
 26ca6572af85495d:13:8af368b948380285	Гладкий камешек	items	F	manual
 f96501a51d27e7be:12:2273208bcb24eb27	Батарея маны	items	F	manual
 f2fceead2e5489fc:12:6a873e5eaa5f515b	Эликсир жизни	items	F	manual
-9afaab4ec84b6acb:17:d768f8e59026d447	Недоваренный эликсир	items	F	manual
+9afaab4ec84b6acb:17:d768f8e59026d447	Сырой эликсир	items	F	manual
 8b447b4672da1636:15:234385155b03005c	Целебный отвар	items	F	manual
 51f24fcee4ecb542:14:71d2d41c3c7d7434	Золотое снадобье	items	F	manual
 a95b2d9313a27e1c:13:baa3e148ea12fece	Винная настойка	items	F	manual
 859318b72b096023:11:dba50a4b13b860cc	Приворотное зелье	items	F	manual
-4c83fb8e0bc6e50e:16:c9d38e324177ad6e	Свернувшаяся жидкость	items	F	manual
+4c83fb8e0bc6e50e:16:c9d38e324177ad6e	Сгусток жижи	items	F	manual
 99cf49824b3e7e03:14:e571618b8cc8d830	Щербатый клинок	items	F	manual
 ea561e1e1cd7b19b:10:25bcf9d4caf78358	Палаш	items	F	manual
 d12a47952fdc3cdf:8:f9110fd100108ab9	Клеймор	items	F	manual
@@ -306,10 +306,10 @@ e388d3b688be61fb:5:e388d3b688be61fb	Аркус	enum	F	manual
 5e5fa6ad84f2b573:8:d395fda651867350	Сила удара	enum	F	manual
 1089e8501bcc14ad:9:db58e113e95c4d80	Сокрушение	enum	F	manual
 b1e5e28e4479a274:13:2f238dd67ac8c399	Контрудар	enum	F	manual
-d492c6932c163a88:7:4afe21d63ba9aebf	Владение оружием	enum	F	manual
+d492c6932c163a88:7:4afe21d63ba9aebf	Оружейник	enum	F	manual
 fadd118f436709a8:12:035ba4d75ae2c490	Устрашение	enum	F	manual
 0613c04c9ee674ac:7:2e7192f8b645ceba	Полководец	enum	F	manual
-dcc5b1391c419430:13:540d633a3151072d	Активная защита	enum	F	manual
+dcc5b1391c419430:13:540d633a3151072d	Актив. защита	enum	F	manual
 b3f607b6b3d29722:9:7cf8f09a87823fc8	Долголетие	enum	F	manual
 8e2887303815bbab:10:699f1ccd1c2dc520	Вторая кожа	enum	F	manual
 cc4c25c7c63cac73:10:19f282a309de41ef	Живой щит	enum	F	manual
@@ -338,9 +338,9 @@ fd29ee12a979cb69:12:749d01fd9de8d660	Лишние карманы	enum	F	manual
 f5540cf2b2028147:9:68259bd426c35c86	Вторая жизнь	enum	F	manual
 cb078548dec7a94c:6:c570a2d28d446ef8	Хитрец	enum	F	manual
 b49f7ff31e91227d:9:d6a19ac69a2f9dfb	Рефлексы	enum	F	manual
-c2f4fb935187658d:14:6f448bae85064c42	Чертовская удача	enum	F	manual
+c2f4fb935187658d:14:6f448bae85064c42	Чёртова удача	enum	F	manual
 1797d0a9ca948121:9:423e48bb47a52bd7	Отток жизни	enum	F	manual
-6a8f8a1e659f26bc:13:eb2690f231ec3dde	Психическая волна	enum	F	manual
+6a8f8a1e659f26bc:13:eb2690f231ec3dde	Пси-волна	enum	F	manual
 2a89e4888502bf85:7:371524d43d8240f9	Имаркус	enum	F	manual
 1c9a2eb618271cd0:7:94e1b3e2c5f398f6	Арксимум	enum	F	manual
 e399bdb688ccafcc:8:5404b219aef8d7ef	Архимаг	enum	F	manual
@@ -353,7 +353,7 @@ be1722a4c9398a65:10:ff2e37692a8d21f5	Аптекарь	enum	F	manual
 d42ba252fba17aaa:9:fbe21ca65fe2cd86	Ритуалист	enum	F	manual
 ea609eec62403a3c:7:ba704b7b24a3b4c6	Сияние	enum	F	manual
 1ace08bb46afcc92:7:80de840bceebc75c	Алхимия	enum	F	manual
-339cd7a53d725a2c:8:42f53ef036759ac2	Волшебная сумка	enum	F	manual
+339cd7a53d725a2c:8:42f53ef036759ac2	Маг. сумка	enum	F	manual
 8190b062b7c7028e:9:df5d5a071fa9475d	Телепатия	enum	F	manual
 193f5b48db04d4f2:11:dbdb335dc2ef612c	Телекинез	enum	F	manual
 89fa28a7580816f7:8:78392bc629ffb9e1	Вьючный мул	enum	F	manual
@@ -404,7 +404,7 @@ cd21dd9bc6a3e6ac:4:cd21dd9bc6a3e6ac	Босс	enum	F	manual
 3e56c86112a64b16:7:a4e7db6208919ada	Солярис	enum	F	manual
 93ffcb693af2373f:5:93ffcb693af2373f	Халекс	enum	F	manual
 a48ff94680fb89a2:8:d65a193229d744a3	Беспомощность	enum	F	manual
-e905c40a9d9dba32:12:10d5ccbe7d782b89	Щупальце Левиафана	enum	F	manual
+e905c40a9d9dba32:12:10d5ccbe7d782b89	Рука Левиафана	enum	F	manual
 e905c40a9d9dba32:9:ae00422c803fcc89	Левиафан	enum	F	manual
 e4bd7e3f9b90064c:6:3e03c41555ba9b5a	Убийство	enum	F	manual
 0eae4172724161b3:8:3c472255d15cd04b	Кража	enum	F	manual
@@ -487,7 +487,7 @@ fee6b54c9b418661:7:7de5c473037b1d2e	Истощение	enum	F	manual
 98ef1c1e2079a078:11:5267fb692c3e5292	Удар связью	enum	F	manual
 9853e429c5dc3a53:12:13004b1f8e2c49c8	Опутывание	enum	F	manual
 940d2657d67ad5e0:10:91074daa2f044669	Оглушение	enum	F	manual
-b1e5e28e4479a274:13:f624e4e6e9dc2881	Мастер контратак	enum	F	manual
+b1e5e28e4479a274:13:f624e4e6e9dc2881	Контратака	enum	F	manual
 fde668b0f7254ef5:5:fde668b0f7254ef5	Мука	enum	F	manual
 6ed94e11c3561f43:12:7f8da6039f456e46	Радужный камень	enum	F	manual
 1797cda9ca947c08:9:7b8abd66b1a80cac	Спасатель	enum	F	manual
@@ -8768,7 +8768,7 @@ fe36b04c9aac9236:13:46d559650f41b34f	терпит поражение!	ui	F	manua
 5153a28f7455429b:6:86601bc2ace0a606	Травма	ui	E	manual
 6d2f7f8e1db897df:9:2ac72f5a12fad8d9	Товарищество	ui	E	manual
 a7330492814235de:34:40d8e520bd2e3459	избегает оплошности благодаря товариществу!	ui	F	manual
-c2f52c935187b8d0:17:c0aaf0066754cb04	Чертовская удача	ui	F	manual
+c2f52c935187b8d0:17:c0aaf0066754cb04	Чёртова удача	ui	F	manual
 a7330492814235de:56:af8f3d242aed0d3a	избегает оплошности благодаря Чертовской удаче! Риск снижен!	ui	F	manual
 a452f941ef87d736:25:2a341788387fdf19	Название навыка\nУсловие получения	ui	F	manual
 a452f941ef87d736:55:75b90bc8aabf82fc	Описание навыка\nЗдесь размещается подробная информация о навыке.	ui	F	manual
@@ -9373,6 +9373,28 @@ be7898bf4c4eeaad:14:9775f1c6a59915c0	Войти в\nлокацию	custom	F	manu
 90aae6a4e19de658:6:704c1d2b5f4e28a9	Мардук	custom	F	manual
 496107a7c4ae3769:9:2bd7d33a74e9e33b	Пол (голый)	custom	F	manual
 8e904b943b03159e:11:70d91a75245da2da	Ванкан (голый)	custom	F	manual
+6a8f8a1e659f26bc:14:dce6ed86f5ba1906	Пси-волна	custom	F	manual
+6a8f8a1e659f26bc:12:a7423b4369236ba5	Пси-волна	custom	F	manual
+339cd7a53d725a2c:9:880de202a79241ea	Маг. сумка	custom	F	manual
+e905c40a9d9dba32:13:2549b4a23bac898b	Рука Левиафана	custom	F	manual
+dcc5b1391c419430:14:2e0881f007d0c5ab	Актив. защита	custom	F	manual
+03837ab6e1558e4d:9:24bfe407d16820d1	Логус	custom	F	manual
+03837ab6e1558e4d:11:c768b05b3f0081c1	Логус	custom	F	manual
+4ad7f184706f6dbc:13:16bdb718da1cb0cc	Перегрин	custom	F	manual
+4ad7f184706f6dbc:15:763075842e0bd860	Перегрин	custom	F	manual
+03837ab6e1558e4d:18:8dadba8ac895c29f	Логус и Перегрин	custom	F	manual
+4ad7f184706f6dbc:17:7c19a88235e770e9	Перегрин и Логус	custom	F	manual
+99876e824b01073f:9:48534b15f158b415	Бато (голый)	custom	F	manual
+99876e824b01073f:9:5531986932e62e4b	Бато	custom	F	manual
+0f32e8296373a1c8:11:5aa2384c4515b8d7	Грив (голый)	custom	F	manual
+25a08c8d86e1332c:11:f122359f11b13001	Кирило (голый)	custom	F	manual
+6e298e493ac569aa:12:af55313505a299b5	Шапиро (голый)	custom	F	manual
+67fa9b5e4a3a6860:15:35222d43692c8f1d	Борегар (голый)	custom	F	manual
+67fa9b5e4a3a6860:17:8d46bf5d556e5f39	Борегар	custom	F	manual
+475382930d691dff:11:e883cea63a6946ab	Мория	custom	F	manual
+526eb911b28d5e65:10:1a5b170388343f60	Рангда	custom	F	manual
+4960c6a7c4adc8f6:11:1f47c7d9ceff57f8	Пол и Бато	custom	F	manual
+67fa9b5e4a3a6860:18:f9beb6f96c3f9cfc	Борегар и Грант	custom	F	manual
 fb19ef08d76aa072:56:5656c18cddcea1ec	Тупой олень. Вот из-за чего меня сюда сослали, представляешь?	paragraph	F	manual
 7a293a46b1cfdbef:113:ccb659bd78af953b	Я годами охотился в лесу дома. Ну да, конечно, я знал, что это браконьерство, но никогда не думал, что это важно.	paragraph	F	manual
 41597171ba0714b6:46:07234eba81962c1c	Не то чтобы герцог мог сожрать каждого оленя, верно?	paragraph	F	manual
@@ -12665,19 +12687,15 @@ e8a2c48f38d24a61:17:b62b90764b4b5d47	Угасание щита	label	F	manual
 e8a2c48f38d24a61:17:79e02df95267c4ee	Щит снят	label	F	manual
 7f18eed0bc498c6e:9:1d9560cb534b5a94	Конец хода	label	F	manual
 108a18501bcc663d:10:a010b025295d3f1e	Сокрушение	label	F	manual
-dcc5b1391c419430:14:2e0881f007d0c5ab	Активная защита	label	F	manual
 8e2887303815bbab:11:91a7d9f0f685854e	Вторая кожа	label	F	manual
 f663749a4304d6df:10:aee539359d15c73a	Накачка	label	F	manual
 cece9688584d15fa:12:6dbf89ff5ee1af32	Тихий шаг	label	F	manual
 fd29ee12a979cb69:13:f1d2d24d1756a026	Лишние карманы	label	F	manual
 179794a9ca941b2d:10:27aec22297d78791	Отток жизни	label	F	manual
-6a8f8a1e659f26bc:14:dce6ed86f5ba1906	Психическая волна	label	F	manual
 8b447b4672da1636:12:de73aa8b324b299c	Аура исцеления	label	F	manual
 3c4a3cbf0280d86e:11:0c4bed072230cb26	Волна энергии	label	F	manual
-339cd7a53d725a2c:9:880de202a79241ea	Волшебная сумка	label	F	manual
 89fa5ba758086da0:9:5f1a4577a280efc1	Вьючный мул	label	F	manual
 67e69d5e4a29c2bc:12:00b5283b729a2358	Звериный язык	label	F	manual
-e905c40a9d9dba32:13:2549b4a23bac898b	Щупальце Левиафана	label	F	manual
 0e18f8531bacdb1e:10:faedaf7d1df0b378	Риск магии	label	F	manual
 0e18f8531bacdb1e:11:a9d47491b015c3b4	Риск удара	label	F	manual
 4b53d6abbc677791:12:6889d109db5cb7eb	Круговой удар	label	F	manual

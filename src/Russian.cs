@@ -154,6 +154,7 @@ public static class Russian {
         return originals.TryGetValue(mesh.GetInstanceID(),out pair) && pair[1]==s ? pair[0] : s;
     }
     public static void Set(TextMesh mesh,string s){
+        if(mesh==null)return;
         try {
             Alphabet.Extend(mesh.font);
             string ru=Translate(s);
