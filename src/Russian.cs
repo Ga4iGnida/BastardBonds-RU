@@ -9,7 +9,9 @@ public static class Russian {
     public static void Menu(){
         EnsureAtlasPatched();
         if(!Alphabet.Current)return;
-        var area=new Rect(18,Screen.height-78,260,40);
+        var savedMatrix=GUI.matrix;
+        GUI.matrix=DisplayRU.Matrix();
+        var area=new Rect(18,642,260,40);
         bool clicked=GUI.Button(area,"",GUIStyle.none);
         if(Event.current.type==EventType.Repaint){
             var font=Alphabet.Current;
@@ -24,6 +26,7 @@ public static class Russian {
                 }
             }
         }
+        GUI.matrix=savedMatrix;
         if(clicked ||
            Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.F2){
             Switch();
@@ -388,7 +391,7 @@ public static class Russian {
         }catch(Exception e){Debug.LogWarning(e.Message);}
     }
     public static Rect OverworldRect(int which){
-        float sx=Screen.width/1280f, sy=Screen.height/720f;
+        const float sx=1,sy=1;
         return which==0
             ? new Rect(1115f*sx,0f,165f*sx,40f*sy)
             : new Rect(990f*sx,0f,100f*sx,40f*sy);
@@ -585,4 +588,3 @@ public static class Russian {
         } catch(Exception e){Debug.LogWarning(e.Message); mesh.text=s;}
     }
 }
-

@@ -1,0 +1,28 @@
+name: Windows checks
+on:
+  push:
+    branches: ['release/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate dictionary and graphics
+        run: python ci/check.py
+      - name: Compile both installers and test the dictionary engine
+        shell: pwsh
+        run: |
+          .\BuildInstaller.cmd
+          if ($LASTEXITCODE) {throw 'Build failed'}
+          .\ci\checks.ps1
+      - name: Check release file list and ZIP
+        shell: pwsh
+        run: .\ci\pack.ps1 -Destination "$env:RUNNER_TEMP\BastardBonds-RU.zip"

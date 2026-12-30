@@ -12,31 +12,142 @@ class Setup {
             return BitConverter.ToString(h.ComputeHash(f)).Replace("-","");
     }
     static void Check(bool ok,string msg){if(!ok)throw new Exception(msg);}
+    public static bool Installed(string root){
+        return File.Exists(Path.Combine(root,@"BB_Data\Managed\Assembly-CSharp.dll.bbru-original"));
+    }
     static int Main(string[] args){
         try {
-            string root=args.Length>0?args[0]:Path.GetFullPath("..");
-            string dir=Path.Combine(root,@"BB_Data\Managed");
-            string game=Path.Combine(dir,"Assembly-CSharp.dll"), backup=game+".bbru-original",stamp=game+".bbru-sha256";
-            string dll=Path.Combine(dir,"BBRussian.dll"), data=Path.Combine(dir,"BBRussian.tsv");
-            Check(File.Exists(game),"Укажите папку с BB.exe. Можно перетащить её на Install.cmd.");
-            if(args.Length>1 && args[1]=="remove"){
-                Check(File.Exists(backup)&&Hash(backup)==hash,"Не найдена проверенная копия оригинала.");
-                Check(Hash(game)==hash||File.Exists(stamp)&&Hash(game)==File.ReadAllText(stamp),"Игра изменена. Отмена во избежание перезаписи.");
-                File.Replace(backup,game,null);
-                File.Delete(stamp); File.Delete(dll); File.Delete(data);
-                string helpRm=Path.Combine(dir,"BBRU_Help");
-                if(Directory.Exists(helpRm))Directory.Delete(helpRm,true);
-                Console.WriteLine("Восстановлен оригинал."); return 0;
-            }
+            string root=Path.GetFullPath(args.Length>0?args[0]:"..");
+            Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
+            string action=args.Length>1?args[1]:"install";
+            if(action=="verify"){Verify();Console.WriteLine("OK");return 0;}
+            Console.WriteLine(Run(root,action));return 0;
+        }catch(Exception e){Console.Error.WriteLine(e.Message);return 1;}
+    }
+    static void Verify(){
+        Check(File.Exists("ru.tsv") && File.Exists("BBRussian.dll") && File.Exists("Mono.Cecil.dll"),
+              "Распакуйте архив целиком. Отсутствует словарь или библиотека.");
+        foreach(var p in Art.Files){
+            string f=Path.Combine("help",p[0]);
+            Check(File.Exists(f) && Hash(f)==p[1],"Нет файла или повреждён "+f+". Распакуйте архив заново.");
+        }
+        Check(File.ReadLines("ru.tsv").Take(10000).Count()==10000,"Словарь неполный.");
+    }
+    public static string Run(string root,string action){
+        bool remove=action=="remove";
+        Check(remove || action=="install","Неизвестная операция.");
+        string dir=Path.Combine(root,@"BB_Data\Managed");
+        string game=Path.Combine(dir,"Assembly-CSharp.dll"), backup=game+".bbru-original",stamp=game+".bbru-sha256";
+        string dll=Path.Combine(dir,"BBRussian.dll"), data=Path.Combine(dir,"BBRussian.tsv");
+        string help=Path.Combine(dir,"BBRU_Help");
+        Check(File.Exists(game) && File.Exists(Path.Combine(root,"BB.exe")),"Укажите папку с BB.exe.");
+        foreach(var p in System.Diagnostics.Process.GetProcessesByName("BB")){
+            using(p)Check(!String.Equals(p.MainModule.FileName,Path.GetFullPath(Path.Combine(root,"BB.exe")),StringComparison.OrdinalIgnoreCase),
+                "Сначала закройте Bastard Bonds.");
+        }
+        Check(!Directory.Exists(help)||(File.GetAttributes(help)&FileAttributes.ReparsePoint)==0,"BBRU_Help является ссылкой. Отмена.");
+        bool installed=File.Exists(backup);
+        string current=Hash(game);
+        if(installed){
+            Check(Hash(backup)==hash,"Резервная копия отличается от оригинала.");
+            Check(current==hash || (File.Exists(stamp) && current==File.ReadAllText(stamp)),"Игра изменена. Проверьте файлы в Steam.");
+        }else{
+            Check(!remove,"Нет резервной копии для удаления.");
+            Check(current==hash && !File.Exists(stamp) && !File.Exists(dll) && !File.Exists(data),
+                "Нужна чистая Steam-версия 1.2.9 или установленный патч с резервной копией.");
+        }
+        if(!remove){
+            Verify();
             Check(Hash(Path.Combine(root,@"BB_Data\sharedassets0.assets"))=="F61EEF613A523C732C94A6E9E1B3331F6B6F745F4D2075C549B49641AADF89CA","Неизвестная версия шрифта.");
-            Check(Hash(game)==hash,"Нужна чистая Steam-версия 1.2.9. Если перевод уже установлен, сначала удалите его.");
-            Check(!File.Exists(backup)&&!File.Exists(stamp)&&!File.Exists(dll)&&!File.Exists(data),"Есть файлы старой установки. Проверьте BB_Data/Managed.");
-            string tmp=game+"."+Guid.NewGuid()+".tmp";
-            int n=0;
-            try {
+        }
+        var files=new System.Collections.Generic.Dictionary<string,string>();
+        files.Add(dll,"BBRussian.dll");files.Add(data,"ru.tsv");
+        foreach(var p in Art.Files){
+            string f=Path.Combine(help,p[0]);
+            if(File.Exists(f) && (!installed || !p.Skip(1).Contains(Hash(f)))){
+                if(remove)continue;
+                throw new IOException("Сохраните изменённый файл в другом месте перед установкой:\n"+f);
+            }
+            files.Add(f,Path.Combine("help",p[0]));
+        }
+        string temp=Path.Combine(dir,".bbru-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(temp);
+        string tmp=Path.Combine(temp,"new.dll");
+        bool created=!Directory.Exists(help),done=false;
+        var undo=new System.Collections.Generic.Stack<Action>();
+        try{
+            if(!remove){
+                Patch(dir,installed?backup:game,tmp);
+                var digest=Path.Combine(temp,"hash.txt");
+                File.WriteAllText(digest,Hash(tmp));files.Add(stamp,digest);
+                if(created)Directory.CreateDirectory(help);
+            }else{
+                File.Copy(backup,tmp);
+                files.Add(stamp,null);
+            }
+            int serial=0;
+            foreach(var pair in files){
+                string target=pair.Key;
+                if(File.Exists(target)){
+                    string saved=Path.Combine(temp,(serial++).ToString());
+                    File.Move(target,saved);
+                    undo.Push(delegate{File.Move(saved,target);});
+                }
+                if(!remove){
+                    File.Copy(pair.Value,target);
+                    undo.Push(delegate{File.Delete(target);});
+                }
+            }
+            File.Replace(tmp,game,installed?null:backup);
+            done=true;
+            if(remove)File.Delete(backup);
+        }finally{
+            if(!done)while(undo.Count>0)undo.Pop()();
+            foreach(string f in Directory.GetFiles(temp))File.Delete(f);
+            Directory.Delete(temp);
+            if((remove||(!done && created)) && Directory.Exists(help) && !Directory.EnumerateFileSystemEntries(help).Any())Directory.Delete(help);
+        }
+        return remove?"Оригинал восстановлен.":installed?"Перевод обновлён до 1.0.1.":"Перевод 1.0.1 установлен.";
+    }
+    static void Patch(string dir,string game,string tmp){
+        int n=0;
                 using(var resolver=new DefaultAssemblyResolver()){resolver.AddSearchDirectory(dir);
                 using(var mod=ModuleDefinition.ReadModule(game,new ReaderParameters{AssemblyResolver=resolver}))
                 using(var ru=ModuleDefinition.ReadModule("BBRussian.dll")){
+                    var display=ru.GetType("DisplayRU").Methods.ToDictionary(x=>x.Name,x=>mod.ImportReference(x));
+                    int names=0;
+                    foreach(var type in mod.GetTypes()){
+                        string owner=type.FullName.Split('/')[0];
+                        if(owner=="tk2dCamera"){
+                            var update=type.Methods.Single(x=>x.Name=="UpdateCameraMatrix");
+                            var il=update.Body.GetILProcessor();
+                            foreach(var read in update.Body.Instructions.Where(x=>x.OpCode==OpCodes.Ldfld &&
+                                x.Operand.ToString().Contains("tk2dCameraSettings::rect")).ToArray())
+                                il.InsertAfter(read,il.Create(OpCodes.Call,display["Fit"]));
+                        }
+                        if(type.Namespace.Length!=0 || owner.StartsWith("tk2d") || owner=="MapEditor" || owner=="MapCreation")continue;
+                        foreach(var method in type.Methods.Where(x=>x.HasBody)){
+                            foreach(var ins in method.Body.Instructions){
+                                if((owner=="CharacterCreation3" || owner=="CharacterCreationLight") &&
+                                   ins.OpCode==OpCodes.Ldstr && (string)ins.Operand=="[^a-zA-Z]"){
+                                    ins.Operand="[^a-zA-ZА-Яа-яЁё]";names++;
+                                }
+                                var mr=ins.Operand as MethodReference;
+                                if(mr==null)continue;
+                                string key=null;
+                                switch(mr.DeclaringType.FullName+"."+mr.Name){
+                                    case "UnityEngine.Screen.SetResolution":key="Resolution";break;
+                                    case "UnityEngine.Screen.get_width":key="Width";break;
+                                    case "UnityEngine.Screen.get_height":key="Height";break;
+                                    case "UnityEngine.Input.get_mousePosition":key="Mouse";break;
+                                    case "UnityEngine.Camera.WorldToScreenPoint":key="Project";break;
+                                }
+                                if(key!=null){ins.OpCode=OpCodes.Call;ins.Operand=display[key];}
+                            }
+                        }
+                    }
+                    Check(names==2,"Не найдены оба поля имени.");
+
                     var methods=ru.GetType("Russian").Methods;
                     var set=mod.ImportReference(methods.Single(x=>x.Name=="Set"));
                     var get=mod.ImportReference(methods.Single(x=>x.Name=="Get"));
@@ -59,7 +170,7 @@ class Setup {
                     var owRect=mod.ImportReference(methods.Single(x=>x.Name=="OverworldRect"));
                     var patchHelp=mod.ImportReference(methods.Single(x=>x.Name=="PatchHelp"));
                     var attachMap=mod.ImportReference(methods.Single(x=>x.Name=="AttachMapLabels"));
-                    // Attach pure transparent 1920x1080 Russian map labels overlay to OverworldMapBase
+                    // Attach pure transparent 2560x1440 Russian map labels overlay to OverworldMapBase
                     var owMapIter=mod.GetType("OverworldScript").NestedTypes.FirstOrDefault(x=>x.Name.StartsWith("<CreateMap>"));
                     if(owMapIter!=null){
                         var om=owMapIter.Methods.FirstOrDefault(x=>x.Name=="MoveNext");
@@ -154,27 +265,9 @@ class Setup {
                         i.OpCode=OpCodes.Call; i.Operand=target.Name=="set_text"?set:get; n++;
                     }
                     Check(n>0,"Не найдены вызовы TextMesh.");
-                    mod.Write(tmp);}
+                    mod.Write(tmp);
+                }
                 }
                 using(var test=ModuleDefinition.ReadModule(tmp)) Check(test.AssemblyReferences.Any(x=>x.Name=="BBRussian"),"Ошибка проверки.");
-                File.Copy("BBRussian.dll",dll);
-                try {
-                    File.Copy("ru.tsv",data);
-                    string helpSrc=Path.GetFullPath("help"), helpDst=Path.Combine(dir,"BBRU_Help");
-                    if(Directory.Exists(helpSrc)){
-                        Directory.CreateDirectory(helpDst);
-                        foreach(string f in Directory.GetFiles(helpSrc,"*.png"))
-                            File.Copy(f,Path.Combine(helpDst,Path.GetFileName(f)),true);
-                    }
-                    using(var f=new StreamWriter(new FileStream(stamp,FileMode.CreateNew))) f.Write(Hash(tmp));
-                    File.Replace(tmp,game,backup);
-                }catch{if(!File.Exists(backup)){File.Delete(dll);File.Delete(data);File.Delete(stamp);}throw;}
-            }finally{if(File.Exists(tmp))File.Delete(tmp);}
-            Console.WriteLine("Перевод установлен. Вызовов TextMesh: "+n);return 0;
-        }catch(Exception e){Console.Error.WriteLine(e.Message);return 1;}
     }
 }
-
-
-
-
