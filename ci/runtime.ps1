@@ -28,14 +28,22 @@ try {
     # published build compiled against the Steam assemblies. Ignore timestamp and MVID.
     $same=$true
     foreach($file in 'Russian.cs','Alphabet.cs','Display.cs'){
-        if((Get-FileHash "src/$file").Hash -ne (Get-FileHash "baseline/src/$file").Hash){$same=$false}
+        if((Get-Content "src/$file" -Raw).ReplaceLineEndings() -cne (Get-Content "baseline/src/$file" -Raw).ReplaceLineEndings()){$same=$false}
     }
     if ($same) {
         function Get-ILText($assembly) {
             foreach($type in $assembly.GetTypes()){
+                foreach($field in $type.Fields) {
+                    if ($field.InitialValue.Length) { [Convert]::ToBase64String($field.InitialValue) }
+                }
                 foreach($method in $type.Methods){
                     $method.FullName
-                    if($method.HasBody){foreach($ins in $method.Body.Instructions){$ins.ToString()}}
+                    if($method.HasBody){
+                        foreach($ins in $method.Body.Instructions){
+                            # csc embeds the per-build module GUID in private array field names.
+                            $ins.ToString().Replace($assembly.Mvid.ToString('B').ToUpperInvariant(),'{MVID}')
+                        }
+                    }
                 }
             }
         }
@@ -47,7 +55,7 @@ try {
                 Compare-Object $actual $expected | Select-Object -First 10 | Out-Host
                 throw 'IL differs from the Steam-reference build'
             }
-            Write-Host "Matched $($actual.Count) method signatures and IL instructions against v1.0.1"
+            Write-Host "Matched $($actual.Count) signatures, data blocks and IL instructions against v1.0.1"
         }finally{$old.Dispose()}
     } else {Write-Host 'Runtime sources changed since v1.0.1, skipping historical IL comparison'}
 }finally{$module.Dispose()}
