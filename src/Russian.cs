@@ -60,11 +60,189 @@ public static class Russian {
         }catch(Exception e){Debug.LogWarning(e.Message);}
         return m;
     }
+    // Tight (x1, y1, x2, y2) bounds (top-down 1280x720 coords) of baked English labels on BB_Lukatt_COMPILED.
+    // Only coordinates are stored — zero original game pixels are included in the mod.
+    static readonly int[,] MapLabelRects = {
+        {  8,  42, 244, 114}, {892,   0, 1122,  69}, {  4, 630, 178, 714},
+        {232, 195, 328, 222}, {418, 110, 522, 146},  {577, 155, 675, 191},
+        {794, 148, 882, 184}, {456, 215, 532, 241},  {508, 260, 592, 288},
+        {837, 224, 916, 260}, {926, 272, 1014, 308}, {1018, 280, 1130, 308},
+        {224, 308, 340, 344}, {357, 324, 447, 360},  { 22, 378, 148, 402},
+        {176, 422, 248, 466}, {437, 403, 567, 445},  {613, 365, 683, 399},
+        {698, 304, 774, 338}, {696, 412, 766, 446},  {820, 464, 896, 500},
+        {972, 438, 1064, 474},{106, 568, 216, 592},  {302, 548, 398, 572},
+        {452, 509, 536, 551}, {584, 548, 672, 572},  {760, 590, 856, 626},
+        {909, 547, 1015, 577},{496, 656, 686, 680}
+    };
+    static Texture2D EraseMapLabels(Texture2D src){
+        int W=src.width, H=src.height;
+        Color32[] px=src.GetPixels32();
+        float[] R=new float[W*H], G=new float[W*H], B=new float[W*H];
+        for(int i=0;i<px.Length;i++){R[i]=px[i].r;G[i]=px[i].g;B[i]=px[i].b;}
+        for(int ri=0;ri<MapLabelRects.GetLength(0);ri++){
+            int x1=MapLabelRects[ri,0], y1=MapLabelRects[ri,1], x2=MapLabelRects[ri,2], y2=MapLabelRects[ri,3];
+            bool isBig=(x2-x1>160 && y2-y1>60);
+            int pad=8;
+            int px1=x1-pad<0?0:x1-pad, py1=y1-pad<0?0:y1-pad;
+            int px2=x2+pad>W?W:x2+pad, py2=y2+pad>H?H:y2+pad;
+            int sw=px2-px1, sh=py2-py1;
+            int ix1=x1-px1, iy1=y1-py1, ix2=x2-px1, iy2=y2-py1;
+            float[] sr=new float[sw*sh], sg=new float[sw*sh], sb=new float[sw*sh];
+            float[] L=new float[sw*sh], S=new float[sw*sh];
+            for(int y=0;y<sh;y++){
+                int sy=H-1-(py1+y); // Unity Texture2D is bottom-to-top
+                for(int x=0;x<sw;x++){
+                    int si=sy*W+(px1+x), di=y*sw+x;
+                    float rv=R[si], gv=G[si], bv=B[si];
+                    sr[di]=rv; sg[di]=gv; sb[di]=bv;
+                    L[di]=0.299f*rv+0.587f*gv+0.114f*bv;
+                    float mx=rv>gv?(rv>bv?rv:bv):(gv>bv?gv:bv);
+                    float mn=rv<gv?(rv<bv?rv:bv):(gv<bv?gv:bv);
+                    S[di]=mx-mn;
+                }
+            }
+            // Fast integral-image box blur for local background estimate
+            int rad=isBig?10:5;
+            float[] bgL=new float[sw*sh], bgS=new float[sw*sh];
+            float[] tmpL=new float[sw*sh], tmpS=new float[sw*sh];
+            float inv=1f/(2*rad+1);
+            for(int y=0;y<sh;y++){
+                int row=y*sw;
+                for(int x=0;x<sw;x++){
+                    float sL=0f, sS=0f;
+                    for(int k=-rad;k<=rad;k++){
+                        int xx=x+k; if(xx<0)xx=0; else if(xx>=sw)xx=sw-1;
+                        sL+=L[row+xx]; sS+=S[row+xx];
+                    }
+                    tmpL[row+x]=sL*inv; tmpS[row+x]=sS*inv;
+                }
+            }
+            for(int y=0;y<sh;y++){
+                for(int x=0;x<sw;x++){
+                    float sL=0f, sS=0f;
+                    for(int k=-rad;k<=rad;k++){
+                        int yy=y+k; if(yy<0)yy=0; else if(yy>=sh)yy=sh-1;
+                        sL+=tmpL[yy*sw+x]; sS+=tmpS[yy*sw+x];
+                    }
+                    bgL[y*sw+x]=sL*inv; bgS[y*sw+x]=sS*inv;
+                }
+            }
+            bool[] m=new bool[sw*sh];
+            for(int y=iy1;y<iy2;y++){
+                for(int x=ix1;x<ix2;x++){
+                    int i=y*sw+x;
+                    float l=L[i], s=S[i], bl=bgL[i], bs=bgS[i];
+                    if(isBig){
+                        if((l>bl+10f && s<42f) || (l<bl-12f && s<36f) || (l>110f && s<32f) || (l<22f && s<30f))
+                            m[i]=true;
+                    } else {
+                        float smB=bs+14f>38f?bs+14f:38f;
+                        float smD=bs+12f>34f?bs+12f:34f;
+                        if((l>bl+16f && s<smB) || (l<bl-16f && s<smD) || (l>140f && s<28f && l>bl+6f) || (l<42f && s<24f))
+                            m[i]=true;
+                    }
+                }
+            }
+            // Dilate mask by 2px to catch anti-aliased fringe and thin dark drop shadows
+            for(int d=0;d<2;d++){
+                bool[] nm=(bool[])m.Clone();
+                for(int y=0;y<sh;y++){
+                    for(int x=0;x<sw;x++){
+                        int i=y*sw+x;
+                        if(m[i])continue;
+                        if((y>0 && m[i-sw]) || (y<sh-1 && m[i+sw]) || (x>0 && m[i-1]) || (x<sw-1 && m[i+1]))
+                            nm[i]=true;
+                    }
+                }
+                m=nm;
+            }
+            // Wavefront fill strictly from unmasked neighbors (zero Coons streaking)
+            bool[] known=new bool[sw*sh];
+            for(int i=0;i<m.Length;i++) known[i]=!m[i];
+            float[] fr=(float[])sr.Clone(), fg=(float[])sg.Clone(), fb=(float[])sb.Clone();
+            for(int it=0;it<30;it++){
+                bool any=false;
+                bool[] nk=(bool[])known.Clone();
+                float[] nr=(float[])fr.Clone(), ng=(float[])fg.Clone(), nb=(float[])fb.Clone();
+                for(int y=0;y<sh;y++){
+                    for(int x=0;x<sw;x++){
+                        int i=y*sw+x;
+                        if(known[i])continue;
+                        float ws=0f, rs=0f, gs=0f, bs=0f;
+                        for(int dy=-1;dy<=1;dy++){
+                            int ny=y+dy; if(ny<0 || ny>=sh)continue;
+                            for(int dx=-1;dx<=1;dx++){
+                                if(dx==0 && dy==0)continue;
+                                int nx=x+dx; if(nx<0 || nx>=sw)continue;
+                                int ni=ny*sw+nx;
+                                if(!known[ni])continue;
+                                float w=(dx==0 || dy==0)?1f:0.7f;
+                                ws+=w; rs+=fr[ni]*w; gs+=fg[ni]*w; bs+=fb[ni]*w;
+                            }
+                        }
+                        if(ws>0.01f){
+                            float iw=1f/ws;
+                            nr[i]=rs*iw; ng[i]=gs*iw; nb[i]=bs*iw;
+                            nk[i]=true; any=true;
+                        }
+                    }
+                }
+                known=nk; fr=nr; fg=ng; fb=nb;
+                if(!any)break;
+            }
+            // 10 Laplace smoothing passes strictly over masked pixels
+            for(int it=0;it<10;it++){
+                float[] nr=(float[])fr.Clone(), ng=(float[])fg.Clone(), nb=(float[])fb.Clone();
+                for(int y=0;y<sh;y++){
+                    for(int x=0;x<sw;x++){
+                        int i=y*sw+x;
+                        if(!m[i])continue;
+                        int y0=y>0?y-1:0, y1n=y<sh-1?y+1:sh-1, x0=x>0?x-1:0, x1n=x<sw-1?x+1:sw-1;
+                        int n0=y0*sw+x, n1=y1n*sw+x, n2=y*sw+x0, n3=y*sw+x1n;
+                        nr[i]=0.25f*(fr[n0]+fr[n1]+fr[n2]+fr[n3]);
+                        ng[i]=0.25f*(fg[n0]+fg[n1]+fg[n2]+fg[n3]);
+                        nb[i]=0.25f*(fb[n0]+fb[n1]+fb[n2]+fb[n3]);
+                    }
+                }
+                fr=nr; fg=ng; fb=nb;
+            }
+            for(int y=0;y<sh;y++){
+                int sy=H-1-(py1+y);
+                for(int x=0;x<sw;x++){
+                    int si=sy*W+(px1+x), di=y*sw+x;
+                    if(!m[di])continue;
+                    int rr=(int)(fr[di]+0.5f), gg=(int)(fg[di]+0.5f), bb=(int)(fb[di]+0.5f);
+                    px[si]=new Color32(
+                        (byte)(rr<0?0:(rr>255?255:rr)),
+                        (byte)(gg<0?0:(gg>255?255:gg)),
+                        (byte)(bb<0?0:(bb>255?255:bb)),
+                        px[si].a);
+                }
+            }
+        }
+        Texture2D dst=new Texture2D(W,H,TextureFormat.ARGB32,false);
+        dst.filterMode=src.filterMode;
+        dst.wrapMode=src.wrapMode;
+        dst.SetPixels32(px);
+        dst.Apply(false);
+        return dst;
+    }
     public static void AttachMapLabels(MeshFilter mf){
         try{
             if(!enabled || mf==null || mf.sharedMesh==null)return;
             string p=Path.Combine(Path.Combine(Application.dataPath,"Managed/BBRU_Help"),"BB_Lukatt_LABELS.png");
             if(!File.Exists(p))return;
+            // Clone & inpaint baked English labels in memory (never mutates sharedMaterial or disk assets)
+            MeshRenderer baseMr=mf.GetComponent<MeshRenderer>();
+            if(baseMr!=null && baseMr.sharedMaterial!=null){
+                Texture2D srcTex=baseMr.sharedMaterial.mainTexture as Texture2D;
+                if(srcTex!=null && srcTex.width==1280 && srcTex.height==720){
+                    Texture2D cleanTex=EraseMapLabels(srcTex);
+                    Material clonedMat=new Material(baseMr.sharedMaterial);
+                    clonedMat.mainTexture=cleanTex;
+                    baseMr.material=clonedMat;
+                }
+            }
             byte[] bytes=File.ReadAllBytes(p);
             Texture2D tex=new Texture2D(2,2,TextureFormat.ARGB32,false);
             tex.LoadImage(bytes);
