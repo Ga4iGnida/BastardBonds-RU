@@ -135,6 +135,14 @@ public static class Russian {
         else if(res.StartsWith("HP ") && res.Length>3 && Char.IsDigit(res[3]))res="ОЗ "+res.Substring(3);
         else if(res.StartsWith("Level ") && res.Length>6 && Char.IsDigit(res[6]))res="Уровень "+res.Substring(6);
         res=res.Replace("Alleged-","Обвин. ").Replace("Alleged ","Обвин. ").Replace("Claim\nStronghold","Занять\nкрепость").Replace("Enter\nLocation","Войти в\nлокацию").Replace("У вас есть none.","У вас их нет.").Replace("У вас есть none","У вас их нет");
+        const string brandPrefix="Отныне и навек вы — ";
+        int br=res.IndexOf(brandPrefix);
+        if(br>=0){
+            int ci=br+brandPrefix.Length;
+            while(ci<res.Length && res[ci]==' ')ci++;
+            if(ci<res.Length && Char.IsUpper(res[ci]))
+                res=res.Substring(0,ci)+Char.ToLower(res[ci])+res.Substring(ci+1);
+        }
         return res;
     }
     public static string Translate(string s){
