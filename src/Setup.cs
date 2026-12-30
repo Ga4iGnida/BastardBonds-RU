@@ -140,7 +140,15 @@ class Setup {
                                     case "UnityEngine.Screen.SetResolution":key="Resolution";break;
                                     case "UnityEngine.Screen.get_width":key="Width";break;
                                     case "UnityEngine.Screen.get_height":key="Height";break;
-                                    case "UnityEngine.Input.get_mousePosition":key="Mouse";break;
+                                    case "UnityEngine.Input.get_mousePosition":
+                                        // Unity cameras consume physical screen pixels. Only HUD math
+                                        // and the virtual cursor use the translated 1280x720 coordinates.
+                                        var next=ins.Next;
+                                        while(next!=null && next.OpCode==OpCodes.Nop)next=next.Next;
+                                        var consumer=next==null?null:next.Operand as MethodReference;
+                                        if(consumer!=null && consumer.DeclaringType.FullName=="UnityEngine.Camera" &&
+                                           consumer.Name=="ScreenPointToRay")break;
+                                        key="Mouse";break;
                                     case "UnityEngine.Camera.WorldToScreenPoint":key="Project";break;
                                 }
                                 if(key!=null){ins.OpCode=OpCodes.Call;ins.Operand=display[key];}
