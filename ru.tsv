@@ -9412,6 +9412,380 @@ abc502f7dadfac39:109:cc4126c571fb2b85	«Скоро стемнеет, и мне �
 16d4cbb6a59bc98a:88:c297e7056899166f	Ты здесь впервые? Можешь занять вторую кровать, если хочешь. Мы тут все братья и сёстры.	custom	F	manual
 ebf7af725e938cc2:159:f4f52cc407d9787a	Здесь здание вот-вот обрушится. Сквозь пролом в стене видны деревья. Наверняка на ту сторону можно попасть и без такого риска.	custom	F	manual
 ebf7af725e938cc2:157:7c0c5ae0e155a011	Здесь здание вот-вот обрушится. Сквозь пролом в стене видна пустая комната. Наверняка есть способ попасть туда безопаснее.	custom	F	manual
+71b0760889eb43f6:24:650589397df1ab18	Собрание писем	event_label	E	manual
+4e15b508757b26e3:17:63e5d9c372309dd0	Бульварный листок	event_label	E	manual
+798076088e1a80e0:14:85c2904bd8789f26	Правовой спор	event_label	E	manual
+14c5d115e7a0bf58:6:ece17f389624ea75	Агмаго	event_label	E	manual
+509903bb65ac341e:10:6dedad26e9682f17	Мировоззрения	event_label	E	manual
+af07d4bb9aeb68cf:5:af07d4bb9aeb68cf	Алтарь	event_label	E	manual
+642c50cd1aea8405:14:3584d1176abc8dc5	Древний труп	event_label	E	manual
+642c50cd1aea8405:15:4adc49b6c3703690	Древний дневник	event_label	E	manual
+5db25d8425f7e9fe:4:5db25d8425f7e9fe	Аура	event_label	E	manual
+cb647b81d6be4342:12:9fb0f35147e4683b	Балконный фонарь	event_label	E	manual
+cb647b81d6be4342:12:998c0ca47e321d18	Вид с балкона	event_label	E	manual
+cfd34f826a6abd87:15:d595bf0e336648fd	Бочка воды	event_label	E	manual
+cfd343826a6aa923:7:9ffabb14f1b96c80	Барьер	event_label	E	manual
+cfd343826a6aa923:15:8bb8ef43850b68a2	Кристалл барьера	event_label	E	manual
+cfd349826a6ab355:16:b532a4243ba9cde6	Актеон Баррода	event_label	E	manual
+cfd349826a6ab355:16:144a604fff84ed0e	Повелитель пепла Баррода	event_label	E	manual
+cfd349826a6ab355:15:4dd0c36b49f49b22	Бейлор Баррода	event_label	E	manual
+cfd349826a6ab355:17:69565690ddec99d5	Бугимен Баррода	event_label	E	manual
+cfd349826a6ab355:16:8d49f3be40b551de	Мясник Баррода	event_label	E	manual
+cfd349826a6ab355:14:8aeec504228fbf1b	Исчадие Баррода	event_label	E	manual
+cfd349826a6ab355:17:86c77d932d858433	Горгулья Баррода	event_label	E	manual
+cfd349826a6ab355:15:ec2afc534113572c	Ифрит Баррода	event_label	E	manual
+cfd349826a6ab355:16:9ca78cb2133e50ee	Игнигон Баррода	event_label	E	manual
+cfd349826a6ab355:12:cf652aaaf19c903f	Бес Баррода	event_label	E	manual
+cfd349826a6ab355:16:50949a98461d4a66	Инкуб Баррода	event_label	E	manual
+cfd349826a6ab355:17:f28a87ad724e0617	Дзёрогумо Баррода	event_label	E	manual
+cfd349826a6ab355:19:3aa76ead8ae3aa8e	Владыка преисподней Баррода	event_label	E	manual
+cfd349826a6ab355:17:ea533c4956599702	Повелитель Баррода	event_label	E	manual
+cfd349826a6ab355:17:690ca4de02f6ca4b	Ракшаса Баррода	event_label	E	manual
+cfd349826a6ab355:17:8b4798393c4ae51a	Суккуб Баррода	event_label	E	manual
+cfd349826a6ab355:15:9d358597b3704ad6	Невольник Баррода	event_label	E	manual
+cfd349826a6ab355:15:7d726cc1e4cd6eb1	Тифон Баррода	event_label	E	manual
+997036824aedc936:8:009ad1160e331f23	Ванная	event_label	E	manual
+99cf50824b3e89e8:11:a73a6342eddf6278	Зубцы стены	event_label	E	manual
+681cb85e4a57800d:6:404dab3852af2839	Маяк	event_label	E	manual
+8187335e58939eef:7:b49800ce52309bb7	Спальня	event_label	E	manual
+818a2a5e5895c57b:8:571863231a9d867f	Кровать	event_label	E	manual
+14bdfdab9cbf9667:19:88df2b934478277b	Окровавленная статуя	event_label	E	manual
+4de9cbb296c7c331:7:430bbddccea87d74	Костёр	event_label	E	manual
+34721bb28880bfe4:16:796c54216aac2901	Босс: Огненный экзарх	event_label	E	manual
+34721bb28880bfe4:16:fa971dac32a58796	Босс: Голем из плоти	event_label	E	manual
+34721bb28880bfe4:10:f8a77979f68987f0	Босс: Гидра	event_label	E	manual
+34721bb28880bfe4:17:d8ab9f330dd22d74	Босс: Стальной экзарх	event_label	E	manual
+34721bb28880bfe4:12:c472d2e2836a23e2	Босс: Вампир	event_label	E	manual
+93b7591debc7ce38:9:75e32abb37a3e1c6	Завтрак	event_label	E	manual
+ea34211e1cbad04e:12:2e6f0f3f213b9116	Пролом в полу	event_label	E	manual
+ff75e29be2aec303:4:ff75e29be2aec303	Куст	event_label	E	manual
+0cb14d5e930c8be8:15:c5e0f218a147faee	Страж-сектант	event_label	E	manual
+0cb14d5e930c8be8:16:b026cd55fb3aa5e0	Невольник сектантов	event_label	E	manual
+0c99445e92f7eabc:13:5b433deaca1f3200	Лестница в погреб	event_label	E	manual
+82d5d67636f69a16:15:b65f5cf795c6b30b	Сундук с сокровищами	event_label	E	manual
+622434762500489d:13:9b1d8e7e4e9f88bf	Детский столик	event_label	E	manual
+d11655952fcbab9f:11:963aae726a090171	Школьная скамья	event_label	E	manual
+d11655952fcbab9f:10:d543ce8546a86210	Парта	event_label	E	manual
+9ec2699513c0f9c3:12:a1b688fd470f7281	Столик в чулане	event_label	E	manual
+4ca2f58e0be18b6b:5:4ca2f58e0be18b6b	Угли	event_label	E	manual
+77f1ac8e246859b2:20:18839326f867bdd1	Обвалившийся проход	event_label	E	manual
+65c9628e19e3c5b7:16:bf067429d0301c50	Освящённое кольцо	event_label	E	manual
+b1e5e28e4479a274:7:77976c7416517c63	Прилавок	event_label	E	manual
+9148ea9ec3e2dc60:16:5f9e4ddd62e1b704	Ящик бутылок	event_label	E	manual
+3e83239f25ffe3ac:16:c84ebefb9dcf0278	Разрушающаяся статуя	event_label	E	manual
+62c7e19f3b007ba4:17:6c7d19369dc66e02	Скопление кристаллов	event_label	E	manual
+fc0944d5bf5c7395:8:cb80a9e11be42fc9	Подушки	event_label	E	manual
+707f1890c1954c56:4:707f1890c1954c56	Киста	event_label	E	manual
+da6f2875a8cffbed:11:fcb735700431590e	Груда обломков	event_label	E	manual
+51ab5575ebc52531:19:61169aa201c627f1	Обезумевший сектант	event_label	E	manual
+4553ef99393aa93f:12:f9a6ff74732e3365	Обеденный стул	event_label	E	manual
+4553ef99393aa93f:16:6edd35f8be1ee807	Лампа столовой	event_label	E	manual
+42109d99c8d0a397:17:2451a6ca0f603546	Брошенная сумка	event_label	E	manual
+4210a999c8d0b7fb:13:59382d3d2ea172b4	Дисковый рычаг	event_label	E	manual
+67607aab8838df8b:11:81c72a84d65d773b	Выключатель двери	event_label	E	manual
+3a0844c9222d65f0:14:854e9235ea892fcc	Туалетный столик	event_label	E	manual
+958013f2f2aafda4:20:615e3536f0d32175	Стражник темницы	event_label	E	manual
+777e07536667d394:9:68daa136d05337c7	Восточное крыло	event_label	E	manual
+0b0e3ab4160db2a4:6:d6e097017946e355	Тлеющие угли	event_label	E	manual
+904fefb3d01cb2ae:11:f8006d5a74756be3	Пустой сундук	event_label	E	manual
+33d004befdc0bc5e:9:f61d61a5493692d2	Приставной столик	event_label	E	manual
+be2a9dbf4c0cd1db:8:e64461149401cdd3	Вход	event_label	E	manual
+39bc39e89e1822c7:6:32f90844a302d946	Побег	event_label	E	manual
+ed90ed0065408152:16:d7c37d2c3b8e60c1	Эванс (очарованный)	event_label	E	manual
+7c5e99c1b25a4dca:18:c4f67bca5a82435c	Сейф Фастада	event_label	E	manual
+8405cac1b666d8e3:22:507b256a7e45bc1e	Отец Посева	event_label	E	manual
+2c4d26e050d48d26:22:b22d07d43c430ea7	Зрительница арены	event_label	E	manual
+566e2fdfd8732e7d:11:d0eb947889901618	Зловонная чаша	event_label	E	manual
+89d7ed7f996f1d41:11:587a3596b8dea4df	Первый этаж	event_label	E	manual
+a0556da942f1ff90:6:6329389cc135cd06	Цветок	event_label	E	manual
+a0556da942f1ff90:15:3a3c42f63e028f2e	Табличка у клумбы	event_label	E	manual
+a0556da942f1ff90:7:b4d8a75c4e6c1dcf	Цветы	event_label	E	manual
+e761dfafb3f51677:16:dae95d3c77fb1789	Зловещий сундук	event_label	E	manual
+44f0b0afe8763bba:5:44f0b0afe8763bba	Фойе	event_label	E	manual
+1d2ba2564f23dc9b:17:57007b667c79734b	Дружелюбный минотавр	event_label	E	manual
+1d2ba2564f23dc9b:12:ea612e6cb6afae0e	Дружелюбный они	event_label	E	manual
+1d2ba2564f23dc9b:17:fae9f93e286860d9	Дружелюбный скелет	event_label	E	manual
+4f34e05c234ca3d1:11:224fb2f3206fc21a	Кристалл Фул	event_label	E	manual
+a47bc9bd68ffdf92:11:f10bc9050a3da7ce	Садовый фонарь	event_label	E	manual
+a47bc9bd68ffdf92:11:518ceff3055eaa67	Садовая комната	event_label	E	manual
+71742ebd4c5ce2d6:12:f58480d00050b27c	Кристалл ворот	event_label	E	manual
+71742ebd4c5ce2d6:10:bbac19dfe5517c50	Щеколда ворот	event_label	E	manual
+71742ebd4c5ce2d6:12:e5ba23427930961f	Спуск ворот	event_label	E	manual
+68fbbff88ee6fed0:10:4d142da7488ff322	Призрачный хозяин	event_label	E	manual
+f03312d6176748eb:15:56d1b1464c037091	Гламиг (без проклятия)	event_label	E	manual
+f03312d6176748eb:20:e7af7b038b1e816e	Саркофаг Гламига	event_label	E	manual
+32de7b2977f1e3e4:5:32de7b2977f1e3e4	Решётка	event_label	E	manual
+0f32e8296373a1c8:16:48f2cb3147f14dc6	Грив (без рубашки)	event_label	E	manual
+0f40f029637fecbc:19:a499c07c5fb505cd	Травник Гринбэка	event_label	E	manual
+0f40f029637fecbc:18:41854387b145180d	Рабочий Гринбэка	event_label	E	manual
+0f40f029637fecbc:20:14f13c6ee2c0eb98	Слуга Гринбэка	event_label	E	manual
+0f40f029637fecbc:15:c6481e92720a6e59	Лекарь Гринбэка	event_label	E	manual
+0f40f029637fecbc:16:d0316cb0822db150	Пират Гринбэка	event_label	E	manual
+0f40f029637fecbc:16:68dd3a9d417112e1	Носильщик Гринбэка	event_label	E	manual
+8582552915b8167b:15:b852150a36cb8362	Жуткая фигура	event_label	E	manual
+03c7ea697a066a7c:13:7e7c068398a7f22c	Кринос Хейилла	event_label	E	manual
+03c7ea697a066a7c:15:f9558f0f7e2aaa37	Жеводан Хейилла	event_label	E	manual
+03c7ea697a066a7c:16:456d24fbda3aa29e	Страж Хейилла	event_label	E	manual
+03c7ea697a066a7c:21:0fdc8275c9089b27	Одинокий дикарь Хейилла	event_label	E	manual
+03c7ea697a066a7c:16:ae7e36117943f22c	Патриарх Хейилла	event_label	E	manual
+03c7ea697a066a7c:13:e7964956534ec515	Дикарь Хейилла	event_label	E	manual
+03c7ea697a066a7c:15:0d88eee0228f67ed	Оборотень Хейилла	event_label	E	manual
+8b447b4672da1636:16:e41a8aad5200edd7	Целебный источник	event_label	E	manual
+5fd68a465a3834d2:20:ff9a5a61dbefb407	Владелец кафе Хеджфорта	event_label	E	manual
+5fd68a465a3834d2:20:f9479863275ecb6b	Стратег Хеджфорта	event_label	E	manual
+5fd68a465a3834d2:19:4286a95f02ba78f7	Тактик Хеджфорта	event_label	E	manual
+eca0844618393162:10:f89ccaf2ac9d1833	Нерешительность	event_label	E	manual
+4dac4aabc4a43d8d:12:90f7989e149279f3	Потайная панель	event_label	E	manual
+45e9e2abc0808d47:10:8697611512d0ad7f	Высокие скалы	event_label	E	manual
+8dc6957ae1a19051:5:8dc6957ae1a19051	Кальян	event_label	E	manual
+a5174e3b47a100a9:13:61674ed0ec8b7f19	Спящий монолит	event_label	E	manual
+a5174e3b47a100a9:17:d6bbba6ff3ebbef5	Спящий оборотень	event_label	E	manual
+e8a2c48f38d24a61:15:a13a38830b4d1cfc	Неуязвимость	event_label	E	manual
+5c6d71d395718561:6:7f7d7786efe51517	Шакал	event_label	E	manual
+3b6db1d38338df9d:11:2c1f4cf813799d18	Зазубренная скала	event_label	E	manual
+b1c080cf663cca81:11:2a4ddaaccaacbdca	Кристалл Кай	event_label	E	manual
+70a012f29590c6c0:16:f556cb8a6a2e1f88	Сундук ключника	event_label	E	manual
+37ab028d914d145c:7:857ba31dc6b8878f	Кухня	event_label	E	manual
+046adaad9068fe7b:4:046adaad9068fe7b	Фонарь	event_label	E	manual
+b7cff5ec46024c1b:8:0c21a48deacf3355	Последний крик	event_label	E	manual
+38b66fa9dce79f61:17:9eafcc56346921c4	Стул библиотекаря	event_label	E	manual
+76cf5caa007e7120:11:448beb3194872157	Кристалл Лим	event_label	E	manual
+ccbd35aa30f7d7d3:15:25c2ecc756579b94	Список ущерба	event_label	E	manual
+248a06b6f393fa63:5:248a06b6f393fa63	Замки	event_label	E	manual
+03837ab6e1558e4d:12:c29ac999a9431c93	Сундук Логуса	event_label	E	manual
+bf24f3b6badebc62:12:a415cf09c03fc295	Выглянуть наружу	event_label	E	manual
+2eeee592fd78582b:18:7d96f293bd94c047	Затаившийся босс: Корпугон	event_label	E	manual
+2eef1c92fd78b5a0:15:82201a71e6fec95c	Затаившийся актеон	event_label	E	manual
+2eef1c92fd78b5a0:15:0426511772b64ae6	Затаившийся арбитр	event_label	E	manual
+2eef1c92fd78b5a0:14:83ad15d4d4f98234	Затаившийся Бейлор	event_label	E	manual
+2eef1c92fd78b5a0:14:6ecdce98f0f54bf8	Затаившийся бантам	event_label	E	manual
+2eef1c92fd78b5a0:17:69e51338d19de39d	Затаившийся костеслизень	event_label	E	manual
+2eef1c92fd78b5a0:19:4dae42174d418bf5	Затаившийся босс: Бейлор	event_label	E	manual
+2eef1c92fd78b5a0:25:9d9ebd73d84c45a6	Затаившийся босс: Бейлор (голый)	event_label	E	manual
+2eef1c92fd78b5a0:21:b9770193766bf8bd	Затаившийся босс: Корпугон	event_label	E	manual
+2eef1c92fd78b5a0:24:18bebbbd787652d1	Затаившийся босс: Огненный экзарх	event_label	E	manual
+2eef1c92fd78b5a0:18:fb9764ba92aae260	Затаившийся босс: Гидра	event_label	E	manual
+2eef1c92fd78b5a0:23:679307a08d473d14	Затаившийся босс: Ледяной экзарх	event_label	E	manual
+2eef1c92fd78b5a0:20:192847dd9236b8b3	Затаившийся босс: Игнигон	event_label	E	manual
+2eef1c92fd78b5a0:23:1c0b09c95137e085	Затаившийся босс: Владыка преисподней	event_label	E	manual
+2eef1c92fd78b5a0:21:cca147e95e366a4b	Затаившийся босс: Скелет	event_label	E	manual
+2eef1c92fd78b5a0:23:02207dff62bba728	Затаившийся босс: Ведьма бури	event_label	E	manual
+2eef1c92fd78b5a0:18:6bf88082dc9fe14d	Затаившийся босс: Йома	event_label	E	manual
+2eef1c92fd78b5a0:19:02d64c53f9d3d129	Затаившаяся демоническая тварь	event_label	E	manual
+2eef1c92fd78b5a0:16:72154e7415c8daeb	Затаившийся лютоволк	event_label	E	manual
+2eef1c92fd78b5a0:14:3d851be7b3593f28	Затаившийся драугр	event_label	E	manual
+2eef1c92fd78b5a0:16:2d210b7b84e6cac8	Затаившийся Дуллахан	event_label	E	manual
+2eef1c92fd78b5a0:20:4dd8fb8ca90b4787	Затаившийся свежий зомби	event_label	E	manual
+2eef1c92fd78b5a0:12:9c34282c6ba30391	Затаившаяся фурия	event_label	E	manual
+2eef1c92fd78b5a0:13:4386e81ec0e892a0	Затаившийся призрак	event_label	E	manual
+2eef1c92fd78b5a0:22:98e67b8c5a6a8ca3	Затаившийся гоблин-боец	event_label	E	manual
+2eef1c92fd78b5a0:19:03556e01e46adbfc	Затаившийся гоблин-маг	event_label	E	manual
+2eef1c92fd78b5a0:14:5f300c046b56658d	Затаившаяся горгона	event_label	E	manual
+2eef1c92fd78b5a0:13:c22d1a7bc189d66b	Затаившаяся гарпия	event_label	E	manual
+2eef1c92fd78b5a0:14:71e80616692056fa	Затаившийся ифрит	event_label	E	manual
+2eef1c92fd78b5a0:15:c9c44c96e5a96324	Затаившийся игнигон	event_label	E	manual
+2eef1c92fd78b5a0:11:faa7095a522cc7f1	Затаившийся бес	event_label	E	manual
+2eef1c92fd78b5a0:15:d1d4045e74f86398	Затаившийся инкуб	event_label	E	manual
+2eef1c92fd78b5a0:16:eb2d9c77488ae5fd	Затаившийся дзёрогумо	event_label	E	manual
+2eef1c92fd78b5a0:14:fc89ba1f22679158	Затаившийся кобольд	event_label	E	manual
+2eef1c92fd78b5a0:13:9c8783115bf08d23	Затаившаяся ламия	event_label	E	manual
+2eef1c92fd78b5a0:17:07f3926bae436b27	Затаившаяся мантикора	event_label	E	manual
+2eef1c92fd78b5a0:13:bea0ef75d8789f9e	Затаившийся мимик	event_label	E	manual
+2eef1c92fd78b5a0:13:107b1ca55b9cb368	Затаившийся морг	event_label	E	manual
+2eef1c92fd78b5a0:13:cd79d65de454e5f0	Затаившаяся мумия	event_label	E	manual
+2eef1c92fd78b5a0:15:2767cf2dfc0cf06c	Затаившийся миконид	event_label	E	manual
+2eef1c92fd78b5a0:19:fa444974d5c27a72	Затаившийся знатный мимик	event_label	E	manual
+2eef1c92fd78b5a0:15:75666065970beef2	Затаившийся фантом	event_label	E	manual
+2eef1c92fd78b5a0:13:1b219cf7c381e4cd	Затаившийся пигмей	event_label	E	manual
+2eef1c92fd78b5a0:21:787d0fcc3b567e12	Затаившийся босс: Ракшаса	event_label	E	manual
+2eef1c92fd78b5a0:16:97f0844e6e7cc08a	Затаившийся ревенант	event_label	E	manual
+2eef1c92fd78b5a0:18:b511c57d59d55136	Затаившийся главарь	event_label	E	manual
+2eef1c92fd78b5a0:15:a91f271bf48122bc	Затаившийся головорез	event_label	E	manual
+2eef1c92fd78b5a0:16:3e840ce2d49d190d	Затаившийся сахуагин	event_label	E	manual
+2eef1c92fd78b5a0:16:e85e23db03e480de	Затаившийся скелет	event_label	E	manual
+2eef1c92fd78b5a0:19:e6c92f708e684936	Затаившийся перевёртыш	event_label	E	manual
+2eef1c92fd78b5a0:16:fe083fe69c4ce0fe	Затаившийся спригган	event_label	E	manual
+2eef1c92fd78b5a0:14:0ff006ed09b8eb90	Затаившийся невольник	event_label	E	manual
+2eef1c92fd78b5a0:13:d3014b5f9fc5826c	Затаившийся тролль	event_label	E	manual
+2eef1c92fd78b5a0:15:75ca18809754659c	Затаившийся утлунта	event_label	E	manual
+2eef1c92fd78b5a0:16:82a3c890a1ed358c	Затаившийся оборотень	event_label	E	manual
+2eef1c92fd78b5a0:12:25089ea22efd62ae	Затаившийся огонёк	event_label	E	manual
+2eef1c92fd78b5a0:14:dea1d6f8a40f16f6	Затаившийся призрак-дух	event_label	E	manual
+2eef1c92fd78b5a0:14:7f7c8476a321224f	Затаившийся зомби	event_label	E	manual
+4ff637a54e2c4dc8:9:d054ad24197c7c42	Кованое кольцо	event_label	E	manual
+339ce7a53d72755c:20:cf0d196a331abb64	Магистр лорд Джосайя	event_label	E	manual
+081ddfa524c1f9b0:20:1039825cc6616702	Зритель арены	event_label	E	manual
+f950d9a51d16fabc:14:9f7e7bbb1030f9af	Изуродованный труп	event_label	E	manual
+f950d9a51d16fabc:12:836d528c5427b23b	Изуродованное дерево	event_label	E	manual
+f938d6a51d0263c2:9:95137e68ef96798b	Манекен	event_label	E	manual
+90c9d2a4e1b874eb:16:91f81638962a71d3	Житель Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:28:7d376f8fb83540bd	Столовая Марсавена: открыто!	event_label	E	manual
+90c9d2a4e1b874eb:14:51f0d8365053489d	Страж Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:15:f93be3ef8a1edcd5	Лекарь Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:16:b39d6e90ff47a6ab	Хозяйка Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:14:73f16187899de843	Местный житель Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:23:4b29b01215693259	Рынок Марсавена: открыто!	event_label	E	manual
+90c9d2a4e1b874eb:16:4ad3a69e16100efc	Массажист Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:15:df03a6f8f7178905	Мистик Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:17:44cce19df039cd38	Горожанин Марсавена	event_label	E	manual
+90c9d2a4e1b874eb:17:5c1ef76462eb15f8	Поставщик Марсавена	event_label	E	manual
+c378c5a4fe0fde59:14:4b69e5d30e970c6c	Дверь Маттаксуса	event_label	E	manual
+c378c5a4fe0fde59:9:7e9abfb822d012e4	Маттаксус	event_label	E	manual
+b34ea3c7b85d538c:9:3471d3045dfd1066	Медальон	event_label	E	manual
+3f9953c8084ed2bc:10:3f721c8bacb20c9c	Металлическая дверь	event_label	E	manual
+edb2b5936c2749a7:7:78891cd1bc4ab104	Причал	event_label	E	manual
+47428a930d5ab864:11:7a1e320f94fd15a5	Мрачная книга	event_label	E	manual
+400bc19309ade5ba:19:41cb17b36e9c3c5f	Замшелое святилище	event_label	E	manual
+10759a3201a0d262:8:e657216a5ea3b82d	Мисс Анна	event_label	E	manual
+10759e3201a0d92e:12:c8565ef488ba16f7	Мисс Мерседес	event_label	E	manual
+1075853201a0aeb3:10:4ca29eefdc7d4388	Мисс Вивиан	event_label	E	manual
+1075913201a0c317:10:361e97ead30357e4	Мисс Зианна	event_label	E	manual
+dce07a3f9756383a:8:d4b0b24fc9ef3137	Гриб	event_label	E	manual
+dd753cdf3bd9e0bb:16:715cfd653458897b	Таинственный свет	event_label	E	manual
+e5566ebaa0450fcb:4:e5566ebaa0450fcb	Гнездо	event_label	E	manual
+40836571b9514569:21:d44dedb7bd56a709	Знаменитые морские сражения	event_label	E	manual
+6ba1f6d7f66227ce:20:3f03113620cc9455	Офицерский сундучок	event_label	E	manual
+140855de9f1ebcbe:9:e244ada139d29a7f	Босс: Огр	event_label	E	manual
+0156a7a34cdd02c0:9:bf16a91061b7a655	Старые кости	event_label	E	manual
+0156a8a34cdd0473:12:eb6aa5a9d3ebceb3	Старая посуда	event_label	E	manual
+0156ada34cdd0cf2:12:03a2962fa81d7d0a	Старый лютомедведь	event_label	E	manual
+0156b6a34cdd1c3d:12:922ce0d87f057348	Старый памятник	event_label	E	manual
+0156b3a34cdd1724:8:81f87034e43f782e	Старая записка	event_label	E	manual
+a9691b72a4bf5cd5:22:43cb2c66bccb8e15	Зритель арены (орк)	event_label	E	manual
+c2a381b444548c0b:4:c2a381b444548c0b	Печь	event_label	E	manual
+5ec660a73f97f385:5:5ec660a73f97f385	Панель	event_label	E	manual
+5ef970a73fc3684e:13:9acb864e622994c5	Лестница в кладовую	event_label	E	manual
+13b4daa7a5cc2b76:14:460d138779d754b3	Пастор Николай	event_label	E	manual
+03c52d0debd70676:4:03c52d0debd70676	Тропа	event_label	E	manual
+496107a7c4ae3769:10:84fecf15b459d5b5	Пол (утёс)	event_label	E	manual
+d80d6a84c128a66a:7:78f9d3db46df28ca	Галька	event_label	E	manual
+3951898466735517:16:47cf6190e821fe85	Окаменевший труп	event_label	E	manual
+bf1fd50dc52481c5:4:bf1fd50dc52481c5	Пирс	event_label	E	manual
+2554cf66204f68e6:11:86b2eeb5d69d2307	Груда костей	event_label	E	manual
+bed8c20dc4e85ed9:4:bed8c20dc4e85ed9	Труба	event_label	E	manual
+fd6f0e4e166f85bc:13:8eb7a756d15096b0	Прибор на столе	event_label	E	manual
+fd7c0e4e167a1018:19:1d734f75d95e0764	Мор на склоне	event_label	E	manual
+779b4c19564f1aec:3:779b4c19564f1aec	Кокон	event_label	E	manual
+c2e1f53571b57733:11:0f01c6ad1ec3adec	Кристалл Пор	event_label	E	manual
+c377ff3572355f25:6:5a45f0d110b0e90b	Портал	event_label	E	manual
+779b5c19564f361c:3:779b5c19564f361c	Горшок	event_label	E	manual
+2f4e9d248cb975bc:16:61922add72e86e83	Списки заключённых	event_label	E	manual
+f96587246da3e2c0:10:eadae3fc32640c5a	Мыс	event_label	E	manual
+d503da0c66c04821:6:b5d3db1298baed88	Блок	event_label	E	manual
+dc8fd80c6ab5b4d9:17:f098ee0566f92de1	Бармен насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:20:db2db87868d72809	Кузнец насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:17:17d5133d5f7f72c2	Гонец насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:19:433edb4fff312201	Мамаша насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:15:5033ecadfd27a0e1	Эттин насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:16:836c29608dff7848	Фермер насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:21:56b009ed5f99af2c	Кузнечный мастер насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:18:44090f964eb88f5f	Дзёрогумо насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:18:4b9746fe853f77a7	Рабочий насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:13:36a19fb273bab519	Верзила насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:16:1f926d11f885ea0c	Мадам насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:20:776c84a6877db955	Шарлатан насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:19:8d8d73b410975af1	Патриарх насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:16:743cfcd88253b6cf	Носильщик насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:21:78b43c6b4308c209	Снабженец насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:15:4b3a0b9a70018a17	Плут насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:15:7d772e87abaca5d0	Сирена насосной	event_label	E	manual
+dc8fd80c6ab5b4d9:18:538045eab6b27f52	Суккуб насосной	event_label	E	manual
+805d54e8e1dfa81d:13:98a433cae16579a1	Швейцар-пигмей	event_label	E	manual
+6f354f11c3a47fa3:12:ee9765dd4f46e8e7	Вырезная панель	event_label	E	manual
+319e0511a07c3dc7:10:ed927c0a20016e11	Редкие тома	event_label	E	manual
+97f803f30d94ddfc:14:dcd7997f0a257277	Звонок стойки	event_label	E	manual
+97f803f30d94ddfc:17:f6933270ccf8f00a	Шкаф стойки	event_label	E	manual
+0ee077f2c05b6b5f:16:fbc95f0f1452f328	Шкафчик уборной	event_label	E	manual
+0ee077f2c05b6b5f:16:8128a5465b179dd8	Фонарь уборной	event_label	E	manual
+d42ba252fba17aaa:6:279f990193639e72	Ритуал	event_label	E	manual
+a3850f1ff0edaa1d:4:a3850f1ff0edaa1d	Рёв	event_label	E	manual
+3fa76446a68371ba:16:2fac38c464b40807	Розалин	event_label	E	manual
+265bcd469861d3d3:5:265bcd469861d3d3	Ротор	event_label	E	manual
+4de4fa6a1a49238e:10:6a05c073eab01ea9	Сломанная кровать	event_label	E	manual
+969a750d79ad4313:20:5f964a8223455cdd	Босс: Сахуагин грота	event_label	E	manual
+8fd0740d765ce321:14:6b8a91f5fefb6de0	Добыча моряка	event_label	E	manual
+8fd0740d765ce321:19:ca11b18af8794d25	Сундук моряка	event_label	E	manual
+8fd76d0d7662f5ea:12:c547de0c8a46c622	Статуя святого	event_label	E	manual
+6a54a5fbb6cf85bf:17:d817c011332a01e7	Отшельник-падальщик	event_label	E	manual
+d68103fb62eae412:18:9aa558fc999fb69f	Обрывок пергамента	event_label	E	manual
+d680fefb62eadb93:9:2fe9c985ed78c973	Каракули	event_label	E	manual
+2d08f118d3f933e8:4:2d08f118d3f933e8	Сиденье	event_label	E	manual
+8e2887303815bbab:12:3e744d054ca23f3b	Второй этаж	event_label	E	manual
+8dc67c3037c2de9f:13:54b001fa726d7bb1	Тайная лестница	event_label	E	manual
+8dc67c3037c2de9f:12:3dd4cbd88e63df0c	Тайник	event_label	E	manual
+0fee0030818b1628:9:a96aa62ddff62f94	Разделены	event_label	E	manual
+21e061308be241c8:15:cfdc17f49eb9eeb0	Стол прислуги	event_label	E	manual
+21e059308be23430:13:14cce41b5b84a75f	Сервировочный стол	event_label	E	manual
+6e298e493ac569aa:12:0334a7e843901240	Огонёк Шапиро	event_label	E	manual
+cb3e7248def6cb73:5:cb3e7248def6cb73	Кустарник	event_label	E	manual
+dbf83b4f308a6c8c:9:8ef813a61e81b946	Указатель	event_label	E	manual
+dbf7fc4f308a017f:11:4b65740e21dcea87	Сигнальный костёр	event_label	E	manual
+4e2e8418e6525c72:4:4e2e8418e6525c72	Раковина	event_label	E	manual
+2ec1e84ece7121e9:16:1a6db4bfc53584ed	Сестра Солитер	event_label	E	manual
+099cde422825ff55:9:de19f791904b6047	Скелеты	event_label	E	manual
+18f4166bce09aa60:19:436a40d1d7b59f1a	Исступлённый сектант	event_label	E	manual
+26d84472af914ea6:9:127b161522f99d0d	Курильня	event_label	E	manual
+e0dd1460de37b324:11:0f5e6146de9724d9	Промокший сундук	event_label	E	manual
+8b2a5a8adb9b8b75:10:9a75f2de0c619598	Шипастая ловушка	event_label	E	manual
+8b20678adb934d07:7:6c2ff217631315dc	Веретено	event_label	E	manual
+556d698abcab7243:9:99a2984acda98d07	Луч света	event_label	E	manual
+ee63b6ad45b1c57a:15:6216c699582d4515	Неподвижный акролит	event_label	E	manual
+ee63b6ad45b1c57a:21:38f60c3622d07994	Кентавр-лучник	event_label	E	manual
+ee63b6ad45b1c57a:13:f6847a251d1563ec	Драугр	event_label	E	manual
+ee63b6ad45b1c57a:17:04f89e547ff8bf24	Разбойник с дороги	event_label	E	manual
+ee63b6ad45b1c57a:17:8e47aa078fc2a927	Железный голем	event_label	E	manual
+ee63b6ad45b1c57a:16:f6d8d5e2ed5457ae	Мацутака	event_label	E	manual
+ee63b6ad45b1c57a:14:724d5f4457911f90	Миконид	event_label	E	manual
+ee63b6ad45b1c57a:15:64cf6be478df3fd1	Сахуагин	event_label	E	manual
+ee63b6ad45b1c57a:14:e59fc84666ae34fe	Ящер	event_label	E	manual
+ee63b6ad45b1c57a:13:e7676aa1ec9139c8	Дикарь	event_label	E	manual
+ee63b6ad45b1c57a:13:60d840491c43c6f4	Невольник	event_label	E	manual
+ee63b6ad45b1c57a:12:88720b9b8a48fb45	Титан	event_label	E	manual
+ee63b6ad45b1c57a:14:1ce52e57851463ab	Лесной дикарь	event_label	E	manual
+ee63b6ad45b1c57a:13:e4d72ec743fbe4d3	Зомби	event_label	E	manual
+453254ad76ea8a5a:12:f44efaa895d52833	Каменный ларец	event_label	E	manual
+453254ad76ea8a5a:10:83cfac15a16f188c	Каменный кулак	event_label	E	manual
+5e51a6ad84e67817:14:bac82f21165daa05	Брошенный сундук	event_label	E	manual
+5e5fafad84f2c4be:11:74cbe7117a70de04	Уличный фонарь	event_label	E	manual
+5e28cdad84c3b548:8:ca78580f15686c12	Борьба	event_label	E	manual
+9bd4d5ada7fde308:5:9bd4d5ada7fde308	Пень	event_label	E	manual
+764b18b46c8b4f70:17:1264f752aa20c2cf	Призванный бугимен	event_label	E	manual
+764b18b46c8b4f70:18:94b925541fc20f04	Призванный эктопласт	event_label	E	manual
+764b18b46c8b4f70:16:5dcbfdefc8219133	Призванный шайтан	event_label	E	manual
+d0b10cb40e74adc3:13:27a1b8738ba68646	Ящики с припасами	event_label	E	manual
+d0b10db40e74af76:14:fc0c50958218233c	Опорная колонна	event_label	E	manual
+77203729b376a83f:9:3d0a486d862c7e92	Край стола	event_label	E	manual
+77203729b376a83f:10:651e80df6e807403	Настольная лампа	event_label	E	manual
+1290492a0b5e388d:14:9a1a92a13dd8d01d	Кровопускание	event_label	E	manual
+08d7262a058f9c3a:11:fd1a4bfb193b0551	Кристалл Тас	event_label	E	manual
+ee967929f69d6d79:17:2933b97a042b4999	Истрёпанные записи	event_label	E	manual
+181baf484a24ffed:20:e4b732bf27894b52	Перепуганный разбойник	event_label	E	manual
+ebf7b4725e939541:11:bbef04e134945e41	Старый закон	event_label	E	manual
+0edb417272684f9e:11:7428e71fd1f05b44	Третий этаж	event_label	E	manual
+da5d106c0c407099:11:5492fdcca5774058	Страж-титан	event_label	E	manual
+a0ed107d96250c50:6:97df2d6620f3a7f8	Коробка с игрушками	event_label	E	manual
+deff6da6c51cbff2:8:2645ace78aa286fe	Люк	event_label	E	manual
+ffbf2ca6d71f800e:15:eb1192eaaf274203	Гоблин-кладовщик	event_label	E	manual
+b42f1b4ed659e78c:11:fe148bd0399ab86a	Неровная стена	event_label	E	manual
+4c4e89193dc8bb18:3:4c4e89193dc8bb18	Урна	event_label	E	manual
+84521e9434c3048c:13:bb8d30251f9d9e34	Страж-вампир	event_label	E	manual
+84521e9434c3048c:19:785266fe1cf4fe89	Лорд невольников-вампиров	event_label	E	manual
+a1e37d4cf71fbc0f:10:4cf3edae46a11e77	Стенная панель	event_label	E	manual
+fee6b14c9b417f95:8:019eab510608fb0e	Мусорное ведро	event_label	E	manual
+3163af4cb76f551b:15:1106f39275661c99	Ограбленный гонец	event_label	E	manual
+3163af4cb76f551b:14:d7b73a5a03f9d916	Ограбленный торговец	event_label	E	manual
+3163af4cb76f551b:16:bc143c65f1080601	Ограбленный путник	event_label	E	manual
+3163af4cb76f551b:14:42ba5c92ea74b5fc	Ограбленный рабочий	event_label	E	manual
+4c24fe2dfa6177c4:16:402877f208531bda	Обветренная статуя	event_label	E	manual
+7003c32e0f0b686f:13:10fc5f44972a64a0	Плачущая дриада	event_label	E	manual
+32518e2debcc828a:11:f3e45dac6b1be3a1	Кристалл Вел	event_label	E	manual
+3320a22dec7c40c1:8:5b000b7149f900f6	Добро пожаловать!	event_label	E	manual
+3302452dec62a52b:17:f1c7b719d9d4f95e	Колодец знаний	event_label	E	manual
+e787ac2e523dd3ca:9:9449287910ffbdb1	Западное крыло	event_label	E	manual
+940e239398cdda1e:14:9adb7a2b0513671b	Висака	event_label	E	manual
+4f42395e72f85ba0:12:501e757b31499617	Рабочий журнал	event_label	E	manual
+187ea10d93bc0084:13:72679f4e85c20ddc	Торговец Зиаса	event_label	E	manual
+a7438c764c1a298a:5:a7438c764c1a298a	Стул	event_label	E	manual
 fb19ef08d76aa072:56:5656c18cddcea1ec	Тупой олень. Вот из-за чего меня сюда сослали, представляешь?	paragraph	F	manual
 7a293a46b1cfdbef:113:ccb659bd78af953b	Я годами охотился в лесу дома. Ну да, конечно, я знал, что это браконьерство, но никогда не думал, что это важно.	paragraph	F	manual
 41597171ba0714b6:46:07234eba81962c1c	Не то чтобы герцог мог сожрать каждого оленя, верно?	paragraph	F	manual
