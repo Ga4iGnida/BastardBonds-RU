@@ -54,6 +54,28 @@ class Setup {
                     editor.InsertBefore(start,editor.Create(OpCodes.Starg,panel.Parameters[3]));
                     var title=mod.GetType("TitlePage").Methods.Single(x=>x.Name=="OnGUI");
                     title.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Call,menu));
+                    // Shift Overworld top-right Party & Save buttons so Cyrillic labels don't overlap
+                    var owIter=mod.GetType("OverworldScript").NestedTypes.FirstOrDefault(x=>x.Name.StartsWith("<CreateMap>"));
+                    if(owIter!=null){
+                        var owMove=owIter.Methods.FirstOrDefault(x=>x.Name=="MoveNext");
+                        if(owMove!=null){
+                            var ii=owMove.Body.Instructions;
+                            for(int k=0;k<ii.Count-8;k++){
+                                if(ii[k].OpCode==OpCodes.Ldstr){
+                                    string nm=ii[k].Operand as string;
+                                    if(nm=="Save" || nm=="Party"){
+                                        for(int j=k+1;j<=k+8;j++){
+                                            if(ii[j].OpCode==OpCodes.Ldc_R4){
+                                                float val=(float)ii[j].Operand;
+                                                if(nm=="Save" && Math.Abs(val-1.9f)<0.01f){ii[j].Operand=1.78f;break;}
+                                                if(nm=="Party" && Math.Abs(val-1.6f)<0.01f){ii[j].Operand=1.28f;break;}
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     foreach(var type in mod.GetTypes()) foreach(var m in type.Methods.Where(x=>x.HasBody))
                     foreach(var i in m.Body.Instructions){
                         var target=i.Operand as MethodReference;

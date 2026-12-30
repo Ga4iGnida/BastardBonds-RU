@@ -8134,7 +8134,7 @@ c302c49351934574:33:952feb1af8e780f2	Луко успешно выгружен	ui
 4ad7f184706f6dbc:196:873f675f26ef88dd	Перегрин умеет отключать некоторые механизмы, но боец из него так себе.\n\nРазделите очки между «Блоком» и «Оберегом». Сражайтесь впереди и лечите Перегрина.	ui	F	manual
 2cdf4ab2848580f5:189:f018ceeb320663dc	Боргнина хорошо защищается и лечит раны.\n\nРазвивайте «Бой» или «Охоту» для максимального урона. Боргнина возьмёт на себя защиту и лечение.	ui	F	manual
 0f32e8296373a1c8:119:1818135c8980aa2e	Грив хорошо защищается и неплохо бьёт.\n\nРядом с ним можно выбирать любые навыки.	ui	F	manual
-69ad97bb739e8a7c:7:d32005c82d09acad	Обвинение —	ui	E	manual
+69ad97bb739e8a7c:7:d32005c82d09acad	Обвин.	ui	E	manual
 f4cb954e69b6942c:9:a70773b7ab30f7a8	Остаток :	ui	F	manual
 f9797d246db47acc:7:018fad858ffdbd3d	Далее	ui	E	manual
 c92d7dbcc1fbfc5c:9:16d59fc3dddeafdb	Громила	ui	E	manual
@@ -9368,6 +9368,11 @@ a94a2572a4a4bd44:9:9920b4b60eddd93d	оркоёб	custom	F	manual
 4225b999c8e32f35:8:09addbc7578b8a96	Отпустить!	custom	F	manual
 39bc39e89e1822c7:7:a00273a0fdd76a05	Побег!	custom	F	manual
 35699cced40ac3db:5:35699cced40ac3db	ХОРОШО!	custom	F	manual
+d0f467952faee3cf:16:e3d84dc76d0df90b	Занять\nкрепость	custom	F	manual
+be7898bf4c4eeaad:14:9775f1c6a59915c0	Войти в\nлокацию	custom	F	manual
+90aae6a4e19de658:6:704c1d2b5f4e28a9	Мардук	custom	F	manual
+496107a7c4ae3769:9:2bd7d33a74e9e33b	Пол (голый)	custom	F	manual
+8e904b943b03159e:11:70d91a75245da2da	Ванкан (голый)	custom	F	manual
 fb19ef08d76aa072:56:5656c18cddcea1ec	Тупой олень. Вот из-за чего меня сюда сослали, представляешь?	paragraph	F	manual
 7a293a46b1cfdbef:113:ccb659bd78af953b	Я годами охотился в лесу дома. Ну да, конечно, я знал, что это браконьерство, но никогда не думал, что это важно.	paragraph	F	manual
 41597171ba0714b6:46:07234eba81962c1c	Не то чтобы герцог мог сожрать каждого оленя, верно?	paragraph	F	manual

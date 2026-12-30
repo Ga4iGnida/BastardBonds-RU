@@ -122,6 +122,7 @@ public static class Russian {
         }
         if(last==0){
             if(s.StartsWith("HP ") && s.Length>3 && Char.IsDigit(s[3]))return "ОЗ "+s.Substring(3);
+            if(s.StartsWith("Level ") && s.Length>6 && Char.IsDigit(s[6]))return "Уровень "+s.Substring(6);
             return s;
         }
         string res=output.Append(s,last,s.Length-last).ToString();
@@ -132,6 +133,8 @@ public static class Russian {
         else if(res.StartsWith("Defendant — "))res="Подсудимый — "+res.Substring(12);
         else if(res.StartsWith("Defendant: "))res="Подсудимый: "+res.Substring(11);
         else if(res.StartsWith("HP ") && res.Length>3 && Char.IsDigit(res[3]))res="ОЗ "+res.Substring(3);
+        else if(res.StartsWith("Level ") && res.Length>6 && Char.IsDigit(res[6]))res="Уровень "+res.Substring(6);
+        res=res.Replace("Alleged-","Обвин. ").Replace("Alleged ","Обвин. ").Replace("Claim\nStronghold","Занять\nкрепость").Replace("Enter\nLocation","Войти в\nлокацию");
         return res;
     }
     public static string Translate(string s){
