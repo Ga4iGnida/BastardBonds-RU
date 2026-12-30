@@ -28,6 +28,12 @@ public static class Russian {
             Switch();
         }
     }
+    public static Rect OverworldRect(int which){
+        float sx=Screen.width/1280f, sy=Screen.height/720f;
+        return which==0
+            ? new Rect(1115f*sx,0f,165f*sx,40f*sy)
+            : new Rect(990f*sx,0f,100f*sx,40f*sy);
+    }
     public static void Switch(){
             enabled=!enabled;
             PlayerPrefs.SetInt("BBRU.Language",enabled?1:0);
@@ -135,6 +141,12 @@ public static class Russian {
         else if(res.StartsWith("HP ") && res.Length>3 && Char.IsDigit(res[3]))res="ОЗ "+res.Substring(3);
         else if(res.StartsWith("Level ") && res.Length>6 && Char.IsDigit(res[6]))res="Уровень "+res.Substring(6);
         res=res.Replace("Alleged-","Обвин. ").Replace("Alleged ","Обвин. ").Replace("Claim\nStronghold","Занять\nкрепость").Replace("Enter\nLocation","Войти в\nлокацию").Replace("У вас есть none.","У вас их нет.").Replace("У вас есть none","У вас их нет");
+        res=res.Replace("— he говорит.","— говорит он.").Replace("— she говорит.","— говорит она.").Replace("— they говорят.","— говорят они.")
+               .Replace("— he говорит,","— говорит он,").Replace("— she говорит,","— говорит она,")
+               .Replace("— he says.","— говорит он.").Replace("— she says.","— говорит она.").Replace("— they say.","— говорят они.")
+               .Replace("— he says,","— говорит он,").Replace("— she says,","— говорит она,")
+               .Replace(" he говорит."," говорит он.").Replace(" she говорит."," говорит она.")
+               .Replace(" he спрашивает."," спрашивает он.").Replace(" she спрашивает."," спрашивает она.");
         const string brandPrefix="Отныне и навек вы — ";
         int br=res.IndexOf(brandPrefix);
         if(br>=0){
@@ -142,6 +154,27 @@ public static class Russian {
             while(ci<res.Length && res[ci]==' ')ci++;
             if(ci<res.Length && Char.IsUpper(res[ci]))
                 res=res.Substring(0,ci)+Char.ToLower(res[ci])+res.Substring(ci+1);
+        }
+        const string markPrefix="отмечает тебя как ";
+        int mk=res.IndexOf(markPrefix);
+        if(mk>=0){
+            int p=mk+markPrefix.Length;
+            string rest=res.Substring(p);
+            if(rest.StartsWith("a ") || rest.StartsWith("а "))rest=rest.Substring(2);
+            else if(rest.StartsWith("an ") || rest.StartsWith("ан "))rest=rest.Substring(3);
+            int end=rest.IndexOf(" навсегда");
+            int endEn=rest.IndexOf(" forever");
+            if(end<0 || (endEn>=0 && endEn<end))end=endEn;
+            if(end>0){
+                string crime=rest.Substring(0,end).Trim();
+                if(crime.Length>0 && Char.IsUpper(crime[0]))
+                    crime=Char.ToLower(crime[0])+crime.Substring(1);
+                string tail=rest.Substring(end);
+                if(tail.StartsWith(" forever"))tail=" навсегда"+tail.Substring(8);
+                res=res.Substring(0,p)+"«"+crime+"»"+tail;
+            } else {
+                res=res.Substring(0,p)+rest;
+            }
         }
         return res;
     }

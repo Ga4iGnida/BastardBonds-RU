@@ -54,6 +54,29 @@ class Setup {
                     editor.InsertBefore(start,editor.Create(OpCodes.Starg,panel.Parameters[3]));
                     var title=mod.GetType("TitlePage").Methods.Single(x=>x.Name=="OnGUI");
                     title.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Call,menu));
+                    var owRect=mod.ImportReference(methods.Single(x=>x.Name=="OverworldRect"));
+                    // Align Overworld top-right Save & Party ClickRect hitboxes with shifted Cyrillic labels (scaled for any 16:9 resolution)
+                    var owUpd=mod.GetType("OverworldScript").Methods.FirstOrDefault(x=>x.Name=="Update");
+                    if(owUpd!=null && owUpd.HasBody){
+                        var ui=owUpd.Body.Instructions;
+                        var uproc=owUpd.Body.GetILProcessor();
+                        for(int k=0;k<ui.Count-5;k++){
+                            if(ui[k].OpCode==OpCodes.Ldc_R4 && ui[k+4].OpCode==OpCodes.Newobj &&
+                               ui[k+4].Operand.ToString().Contains("UnityEngine.Rect::.ctor")){
+                                float x=(float)ui[k].Operand, y=(float)ui[k+1].Operand, w=(float)ui[k+2].Operand, h=(float)ui[k+3].Operand;
+                                int which=-1;
+                                if(Math.Abs(x-1200f)<1f && Math.Abs(y)<1f && Math.Abs(w-80f)<1f && Math.Abs(h-36f)<1f)which=0;
+                                else if(Math.Abs(x-1100f)<1f && Math.Abs(y)<1f && Math.Abs(w-100f)<1f && Math.Abs(h-36f)<1f)which=1;
+                                if(which>=0){
+                                    ui[k].OpCode=OpCodes.Ldc_I4; ui[k].Operand=which;
+                                    ui[k+1].OpCode=OpCodes.Call; ui[k+1].Operand=owRect;
+                                    ui[k+2].OpCode=OpCodes.Nop; ui[k+2].Operand=null;
+                                    ui[k+3].OpCode=OpCodes.Nop; ui[k+3].Operand=null;
+                                    ui[k+4].OpCode=OpCodes.Nop; ui[k+4].Operand=null;
+                                }
+                            }
+                        }
+                    }
                     // Shift Overworld top-right Party & Save buttons so Cyrillic labels don't overlap
                     var owIter=mod.GetType("OverworldScript").NestedTypes.FirstOrDefault(x=>x.Name.StartsWith("<CreateMap>"));
                     if(owIter!=null){
