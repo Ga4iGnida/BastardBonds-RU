@@ -24,6 +24,8 @@ class Setup {
                 Check(Hash(game)==hash||File.Exists(stamp)&&Hash(game)==File.ReadAllText(stamp),"Игра изменена. Отмена во избежание перезаписи.");
                 File.Replace(backup,game,null);
                 File.Delete(stamp); File.Delete(dll); File.Delete(data);
+                string helpRm=Path.Combine(dir,"BBRU_Help");
+                if(Directory.Exists(helpRm))Directory.Delete(helpRm,true);
                 Console.WriteLine("Восстановлен оригинал."); return 0;
             }
             Check(Hash(Path.Combine(root,@"BB_Data\sharedassets0.assets"))=="F61EEF613A523C732C94A6E9E1B3331F6B6F745F4D2075C549B49641AADF89CA","Неизвестная версия шрифта.");
@@ -55,6 +57,23 @@ class Setup {
                     var title=mod.GetType("TitlePage").Methods.Single(x=>x.Name=="OnGUI");
                     title.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Call,menu));
                     var owRect=mod.ImportReference(methods.Single(x=>x.Name=="OverworldRect"));
+                    var patchHelp=mod.ImportReference(methods.Single(x=>x.Name=="PatchHelp"));
+                    // Swap embedded F1/H helpScreen textures at runtime with crisp HD Russian PNGs
+                    foreach(var hTypeName in new string[]{"MapExplore","OverworldScript"}){
+                        var hIter=mod.GetType(hTypeName).NestedTypes.FirstOrDefault(x=>x.Name.StartsWith("<UpdateHelpPage>"));
+                        if(hIter==null)continue;
+                        var hMove=hIter.Methods.FirstOrDefault(x=>x.Name=="MoveNext");
+                        if(hMove==null || !hMove.HasBody)continue;
+                        var hi=hMove.Body.Instructions;
+                        var hp=hMove.Body.GetILProcessor();
+                        for(int k=0;k<hi.Count;k++){
+                            var mr=hi[k].Operand as MethodReference;
+                            if(mr!=null && mr.Name=="set_material" && mr.DeclaringType.FullName=="UnityEngine.Renderer"){
+                                hp.InsertBefore(hi[k],hp.Create(OpCodes.Call,patchHelp));
+                                k++;
+                            }
+                        }
+                    }
                     // Align Overworld top-right Save & Party ClickRect hitboxes with shifted Cyrillic labels (scaled for any 16:9 resolution)
                     var owUpd=mod.GetType("OverworldScript").Methods.FirstOrDefault(x=>x.Name=="Update");
                     if(owUpd!=null && owUpd.HasBody){
@@ -113,6 +132,12 @@ class Setup {
                 File.Copy("BBRussian.dll",dll);
                 try {
                     File.Copy("ru.tsv",data);
+                    string helpSrc=Path.GetFullPath("help"), helpDst=Path.Combine(dir,"BBRU_Help");
+                    if(Directory.Exists(helpSrc)){
+                        Directory.CreateDirectory(helpDst);
+                        foreach(string f in Directory.GetFiles(helpSrc,"*.png"))
+                            File.Copy(f,Path.Combine(helpDst,Path.GetFileName(f)),true);
+                    }
                     using(var f=new StreamWriter(new FileStream(stamp,FileMode.CreateNew))) f.Write(Hash(tmp));
                     File.Replace(tmp,game,backup);
                 }catch{if(!File.Exists(backup)){File.Delete(dll);File.Delete(data);File.Delete(stamp);}throw;}

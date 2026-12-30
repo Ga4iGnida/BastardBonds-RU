@@ -28,6 +28,38 @@ public static class Russian {
             Switch();
         }
     }
+    static Dictionary<int,Texture> origHelpTex = new Dictionary<int,Texture>();
+    static Dictionary<string,Texture2D> ruHelpTex = new Dictionary<string,Texture2D>();
+    public static Material PatchHelp(Material m){
+        try{
+            if(m==null || m.mainTexture==null)return m;
+            int id=m.GetInstanceID();
+            Texture orig;
+            if(!origHelpTex.TryGetValue(id,out orig)){
+                orig=m.mainTexture;
+                origHelpTex[id]=orig;
+            }
+            if(!enabled){
+                if(m.mainTexture!=orig)m.mainTexture=orig;
+                return m;
+            }
+            string nm=orig.name;
+            Texture2D ruTex;
+            if(!ruHelpTex.TryGetValue(nm,out ruTex)){
+                string p=Path.Combine(Path.Combine(Application.dataPath,"Managed/BBRU_Help"),nm+".png");
+                if(File.Exists(p)){
+                    byte[] bytes=File.ReadAllBytes(p);
+                    ruTex=new Texture2D(2,2,TextureFormat.ARGB32,false);
+                    ruTex.LoadImage(bytes);
+                    ruTex.filterMode=FilterMode.Bilinear;
+                    ruTex.wrapMode=TextureWrapMode.Clamp;
+                }
+                ruHelpTex[nm]=ruTex;
+            }
+            if(ruTex!=null && m.mainTexture!=ruTex)m.mainTexture=ruTex;
+        }catch(Exception e){Debug.LogWarning(e.Message);}
+        return m;
+    }
     public static Rect OverworldRect(int which){
         float sx=Screen.width/1280f, sy=Screen.height/720f;
         return which==0
