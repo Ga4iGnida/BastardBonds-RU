@@ -120,10 +120,18 @@ public static class Russian {
             i+=match.length;
             last=offsets[i];
         }
-        if(last==0)return s;
+        if(last==0){
+            if(s.StartsWith("HP ") && s.Length>3 && Char.IsDigit(s[3]))return "ОЗ "+s.Substring(3);
+            return s;
+        }
         string res=output.Append(s,last,s.Length-last).ToString();
         if(res.Length>1 && res[0]=='"' && (res.EndsWith("»") || res.EndsWith("».") || res.EndsWith("»!") || res.EndsWith("»?") || res.IndexOf("».")>=0 && res.IndexOf('«')<0))res="«"+res.Substring(1);
         if(res.Length>1 && res.IndexOf('«')>=0 && (res.EndsWith("?\"") || res.EndsWith("!\"") || res.EndsWith(".\"")))res=res.Substring(0,res.Length-1)+"»";
+        if(res.StartsWith("«Defendant,"))res="«Подсудимый,"+res.Substring(11);
+        else if(res.StartsWith("Defendant - "))res="Подсудимый — "+res.Substring(12);
+        else if(res.StartsWith("Defendant — "))res="Подсудимый — "+res.Substring(12);
+        else if(res.StartsWith("Defendant: "))res="Подсудимый: "+res.Substring(11);
+        else if(res.StartsWith("HP ") && res.Length>3 && Char.IsDigit(res[3]))res="ОЗ "+res.Substring(3);
         return res;
     }
     public static string Translate(string s){
@@ -146,6 +154,12 @@ public static class Russian {
         try {
             Alphabet.Extend(mesh.font);
             string ru=Translate(s);
+            if(enabled && mesh!=null){
+                string mn=mesh.name;
+                if(mn=="DodgeLabel" && (ru=="Уворот" || s=="Dodge"))ru="Увор.";
+                else if(mn=="ThwartLabel" && (ru=="Уловка" || s=="Thwart"))ru="Улов.";
+                else if(mn=="WardLabel" && (ru=="Оберег" || s=="Ward"))ru="Обер.";
+            }
             int id=mesh.GetInstanceID();
             if(s!=ru){
                 originals[id]=new string[]{s,ru};

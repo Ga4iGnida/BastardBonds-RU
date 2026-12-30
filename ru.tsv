@@ -8331,8 +8331,8 @@ afb6d9fff267fb12:12:d175a02a814f0ee3	Имя, уровень 1	ui	E	manual
 84d859760887f095:27:07c46972e0a2841f	Меню разработчика — сохранения	ui	F	manual
 aad01178f02a6a23:4:aad01178f02a6a23	Ячейка	ui	E	manual
 125f8a12243ad59c:7:afe9cb7da4fd55a9	уже существует.	ui	E	manual
-dd796a81e1334692:7:3a2663e417220833	Отряд из	ui	E	manual
-a0661c8fa16f366f:32:892793117fb8a381	Данные неполны.\nЗагрузка невозможна.	ui	F	manual
+dd796a81e1334692:7:3a2663e417220833	Отряд:	ui	E	manual
+a0661c8fa16f366f:32:892793117fb8a381	Неполные данные.\nНевозможно загрузить.	ui	F	manual
 d5652b1e42abd7b0:8:df089dcc0b1138fe	Новая запись	ui	E	manual
 15cdf3b6ebf7588b:9:6ce25f6313214da5	Загрузить	ui	E	manual
 da31296c0c1b6029:5:da31296c0c1b6029	В меню	ui	E	manual
@@ -9362,6 +9362,12 @@ b029de731a8cc7fd:15:c580f7fb2445321f	Нет, я не	custom	F	manual
 7bff4f8db7bb2f34:6:6e0373cf331153f2	убийца	custom	F	manual
 a94a2572a4a4bd44:9:9920b4b60eddd93d	оркоёб	custom	F	manual
 798cc46a331c3af4:10:3a92029ca0f539da	коротышкоёб	custom	F	manual
+97e418f30d8458a1:7:8d566bf2368a3482	Отдача!	custom	F	manual
+42179699c8d6b660:7:5c355a64f9eae3c2	Разоружение!	custom	F	manual
+4c34e557ad10a8dd:10:05077309671cebda	Сорвиголова!	custom	F	manual
+4225b999c8e32f35:8:09addbc7578b8a96	Отпустить!	custom	F	manual
+39bc39e89e1822c7:7:a00273a0fdd76a05	Побег!	custom	F	manual
+35699cced40ac3db:5:35699cced40ac3db	ХОРОШО!	custom	F	manual
 fb19ef08d76aa072:56:5656c18cddcea1ec	Тупой олень. Вот из-за чего меня сюда сослали, представляешь?	paragraph	F	manual
 7a293a46b1cfdbef:113:ccb659bd78af953b	Я годами охотился в лесу дома. Ну да, конечно, я знал, что это браконьерство, но никогда не думал, что это важно.	paragraph	F	manual
 41597171ba0714b6:46:07234eba81962c1c	Не то чтобы герцог мог сожрать каждого оленя, верно?	paragraph	F	manual
