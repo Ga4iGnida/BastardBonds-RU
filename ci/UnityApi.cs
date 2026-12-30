@@ -14,19 +14,19 @@ namespace UnityEngine {
     public struct Vector3 {
         public float x,y,z;
         public extern Vector3(float x,float y,float z);
-        public static extern Vector3 one {get;}
+        public static Vector3 one {get { throw new System.NotSupportedException(); }}
     }
-    public struct Quaternion { public static extern Quaternion identity {get;} }
+    public struct Quaternion { public static Quaternion identity {get { throw new System.NotSupportedException(); }} }
     public struct Matrix4x4 {
         public static extern Matrix4x4 TRS(Vector3 p,Quaternion q,Vector3 s);
     }
     public struct Rect {
         public extern Rect(float x,float y,float w,float h);
-        public extern float x {get;}
-        public extern float y {get;}
-        public extern float width {get;}
-        public extern float height {get;}
-        public extern Vector2 center {get;}
+        public float x {get { throw new System.NotSupportedException(); }}
+        public float y {get { throw new System.NotSupportedException(); }}
+        public float width {get { throw new System.NotSupportedException(); }}
+        public float height {get { throw new System.NotSupportedException(); }}
+        public Vector2 center {get { throw new System.NotSupportedException(); }}
         public extern bool Contains(Vector2 p);
     }
     public struct Color32 {
@@ -35,16 +35,16 @@ namespace UnityEngine {
     }
     public struct Color {
         public extern Color(float r,float g,float b,float a);
-        public static extern Color black {get;}
+        public static Color black {get { throw new System.NotSupportedException(); }}
     }
     public struct CharacterInfo { public int index; public Rect vert,uv; public float width; }
     public struct Resolution {
-        public extern int width {get;}
-        public extern int height {get;}
+        public int width {get { throw new System.NotSupportedException(); }}
+        public int height {get { throw new System.NotSupportedException(); }}
     }
     public class Object {
-        public extern string name {get;}
-        public extern HideFlags hideFlags {set;}
+        public string name {get { throw new System.NotSupportedException(); }}
+        public HideFlags hideFlags {set { throw new System.NotSupportedException(); }}
         public extern int GetInstanceID();
         public static extern implicit operator bool(Object o);
         public static extern bool operator ==(Object a,Object b);
@@ -53,54 +53,54 @@ namespace UnityEngine {
         public static extern void DontDestroyOnLoad(Object o);
     }
     public class Component : Object {
-        public extern Transform transform {get;}
+        public Transform transform {get { throw new System.NotSupportedException(); }}
         public extern T GetComponent<T>() where T:Component;
     }
     public class MonoBehaviour : Component {}
     public class GameObject : Object {
         public extern GameObject(string name);
-        public extern Transform transform {get;}
+        public Transform transform {get { throw new System.NotSupportedException(); }}
         public extern T AddComponent<T>() where T:Component;
     }
     public class Transform : Component {
-        public extern Transform parent {set;}
-        public extern Vector3 localPosition {set;}
-        public extern Vector3 localScale {set;}
-        public extern Quaternion localRotation {set;}
+        public Transform parent {set { throw new System.NotSupportedException(); }}
+        public Vector3 localPosition {set { throw new System.NotSupportedException(); }}
+        public Vector3 localScale {set { throw new System.NotSupportedException(); }}
+        public Quaternion localRotation {set { throw new System.NotSupportedException(); }}
     }
     public class Camera : Component {
-        public static extern int allCamerasCount {get;}
-        public static extern Camera[] allCameras {get;}
+        public static int allCamerasCount {get { throw new System.NotSupportedException(); }}
+        public static Camera[] allCameras {get { throw new System.NotSupportedException(); }}
         public extern Vector3 WorldToScreenPoint(Vector3 p);
-        public extern Rect rect {get;set;}
-        public extern float aspect {set;}
-        public extern RenderTexture targetTexture {get;}
+        public Rect rect {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
+        public float aspect {set { throw new System.NotSupportedException(); }}
+        public RenderTexture targetTexture {get { throw new System.NotSupportedException(); }}
     }
     public class Mesh : Object {}
-    public class MeshFilter : Component { public extern Mesh sharedMesh {get;set;} }
+    public class MeshFilter : Component { public Mesh sharedMesh {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }} }
     public class Renderer : Component {
-        public extern Material sharedMaterial {get;}
-        public extern Material material {set;}
+        public Material sharedMaterial {get { throw new System.NotSupportedException(); }}
+        public Material material {set { throw new System.NotSupportedException(); }}
     }
     public class MeshRenderer : Renderer {}
     public class TextMesh : Component {
-        public extern Font font {get;}
-        public extern string text {get;set;}
+        public Font font {get { throw new System.NotSupportedException(); }}
+        public string text {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
     }
     public class Font : Object {
-        public extern Material material {get;}
-        public extern CharacterInfo[] characterInfo {get;set;}
+        public Material material {get { throw new System.NotSupportedException(); }}
+        public CharacterInfo[] characterInfo {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
         public extern bool GetCharacterInfo(char c,out CharacterInfo info);
     }
     public class Texture : Object {
-        public extern int width {get;}
-        public extern int height {get;}
-        public extern FilterMode filterMode {get;set;}
-        public extern TextureWrapMode wrapMode {get;set;}
+        public int width {get { throw new System.NotSupportedException(); }}
+        public int height {get { throw new System.NotSupportedException(); }}
+        public FilterMode filterMode {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
+        public TextureWrapMode wrapMode {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
     }
     public class Texture2D : Texture {
         public extern Texture2D(int w,int h,TextureFormat f,bool mip);
-        public static extern Texture2D whiteTexture {get;}
+        public static Texture2D whiteTexture {get { throw new System.NotSupportedException(); }}
         public extern bool LoadImage(byte[] b);
         public extern Color32[] GetPixels32();
         public extern void SetPixels32(Color32[] p);
@@ -109,7 +109,7 @@ namespace UnityEngine {
         public extern void ReadPixels(Rect r,int x,int y);
     }
     public class RenderTexture : Texture {
-        public static extern RenderTexture active {get;set;}
+        public static RenderTexture active {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
         public static extern RenderTexture GetTemporary(int w,int h,int d,RenderTextureFormat f);
         public static extern void ReleaseTemporary(RenderTexture t);
     }
@@ -117,31 +117,31 @@ namespace UnityEngine {
     public class Material : Object {
         public extern Material(Material m);
         public extern Material(Shader s);
-        public extern Texture mainTexture {get;set;}
+        public Texture mainTexture {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
         public extern void SetColor(string name,Color c);
     }
-    public class GUIStyle { public static extern GUIStyle none {get;} }
+    public class GUIStyle { public static GUIStyle none {get { throw new System.NotSupportedException(); }} }
     public class Event {
-        public static extern Event current {get;}
-        public extern EventType type {get;}
-        public extern KeyCode keyCode {get;}
-        public extern Vector2 mousePosition {get;}
+        public static Event current {get { throw new System.NotSupportedException(); }}
+        public EventType type {get { throw new System.NotSupportedException(); }}
+        public KeyCode keyCode {get { throw new System.NotSupportedException(); }}
+        public Vector2 mousePosition {get { throw new System.NotSupportedException(); }}
     }
     public static class GUI {
-        public static extern Matrix4x4 matrix {get;set;}
-        public static extern Color color {get;set;}
+        public static Matrix4x4 matrix {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
+        public static Color color {get { throw new System.NotSupportedException(); }set { throw new System.NotSupportedException(); }}
         public static extern bool Button(Rect r,string s,GUIStyle style);
         public static extern void DrawTexture(Rect r,Texture t);
         public static extern void DrawTextureWithTexCoords(Rect r,Texture t,Rect uv);
     }
     public static class Graphics { public static extern void Blit(Texture t,RenderTexture rt); }
     public static class Resources { public static extern Object[] FindObjectsOfTypeAll(System.Type t); }
-    public static class Time { public static extern float realtimeSinceStartup {get;} }
-    public static class Input { public static extern Vector3 mousePosition {get;} }
+    public static class Time { public static float realtimeSinceStartup {get { throw new System.NotSupportedException(); }} }
+    public static class Input { public static Vector3 mousePosition {get { throw new System.NotSupportedException(); }} }
     public static class Screen {
-        public static extern int width {get;}
-        public static extern int height {get;}
-        public static extern Resolution currentResolution {get;}
+        public static int width {get { throw new System.NotSupportedException(); }}
+        public static int height {get { throw new System.NotSupportedException(); }}
+        public static Resolution currentResolution {get { throw new System.NotSupportedException(); }}
         public static extern void SetResolution(int w,int h,bool full);
     }
     public static class Mathf {
@@ -150,8 +150,8 @@ namespace UnityEngine {
         public static extern int Min(int a,int b);
     }
     public static class Application {
-        public static extern int loadedLevel {get;}
-        public static extern string dataPath {get;}
+        public static int loadedLevel {get { throw new System.NotSupportedException(); }}
+        public static string dataPath {get { throw new System.NotSupportedException(); }}
         public static extern void LoadLevel(int i);
     }
     public static class Debug { public static extern void LogWarning(object message); }
