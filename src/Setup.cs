@@ -58,6 +58,34 @@ class Setup {
                     title.Body.Instructions.Insert(0,Instruction.Create(OpCodes.Call,menu));
                     var owRect=mod.ImportReference(methods.Single(x=>x.Name=="OverworldRect"));
                     var patchHelp=mod.ImportReference(methods.Single(x=>x.Name=="PatchHelp"));
+                    var attachMap=mod.ImportReference(methods.Single(x=>x.Name=="AttachMapLabels"));
+                    // Attach pure transparent 1920x1080 Russian map labels overlay to OverworldMapBase
+                    var owMapIter=mod.GetType("OverworldScript").NestedTypes.FirstOrDefault(x=>x.Name.StartsWith("<CreateMap>"));
+                    if(owMapIter!=null){
+                        var om=owMapIter.Methods.FirstOrDefault(x=>x.Name=="MoveNext");
+                        if(om!=null && om.HasBody){
+                            var oi=om.Body.Instructions;
+                            var op=om.Body.GetILProcessor();
+                            for(int k=0;k<oi.Count-40;k++){
+                                if(oi[k].OpCode==OpCodes.Ldstr && (oi[k].Operand as string)=="OverworldMapBase"){
+                                    for(int j=k;j<k+40;j++){
+                                        var mr=oi[j].Operand as MethodReference;
+                                        if(mr!=null && mr.Name=="set_mesh" && mr.DeclaringType.FullName=="UnityEngine.MeshFilter"){
+                                            // Stack just before set_mesh: [MeshFilter, Mesh]. Duplicate MeshFilter via field load right after set_mesh!
+                                            var mfField=oi[j-3].Operand as FieldReference;
+                                            if(mfField!=null){
+                                                op.InsertAfter(oi[j],op.Create(OpCodes.Call,attachMap));
+                                                op.InsertAfter(oi[j],op.Create(OpCodes.Ldfld,mfField));
+                                                op.InsertAfter(oi[j],op.Create(OpCodes.Ldarg_0));
+                                            }
+                                            break;
+                                        }
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
                     // Swap embedded F1/H helpScreen textures at runtime with crisp HD Russian PNGs
                     foreach(var hTypeName in new string[]{"MapExplore","OverworldScript"}){
                         var hIter=mod.GetType(hTypeName).NestedTypes.FirstOrDefault(x=>x.Name.StartsWith("<UpdateHelpPage>"));

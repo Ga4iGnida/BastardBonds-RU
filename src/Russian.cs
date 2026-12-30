@@ -60,6 +60,34 @@ public static class Russian {
         }catch(Exception e){Debug.LogWarning(e.Message);}
         return m;
     }
+    public static void AttachMapLabels(MeshFilter mf){
+        try{
+            if(!enabled || mf==null || mf.sharedMesh==null)return;
+            string p=Path.Combine(Path.Combine(Application.dataPath,"Managed/BBRU_Help"),"BB_Lukatt_LABELS.png");
+            if(!File.Exists(p))return;
+            byte[] bytes=File.ReadAllBytes(p);
+            Texture2D tex=new Texture2D(2,2,TextureFormat.ARGB32,false);
+            tex.LoadImage(bytes);
+            tex.filterMode=FilterMode.Bilinear;
+            tex.wrapMode=TextureWrapMode.Clamp;
+            GameObject go=new GameObject("BBRU_MapLabels");
+            go.transform.parent=mf.transform;
+            go.transform.localPosition=new Vector3(0f,0f,-0.01f);
+            go.transform.localRotation=Quaternion.identity;
+            go.transform.localScale=Vector3.one;
+            MeshFilter cf=go.AddComponent<MeshFilter>();
+            cf.sharedMesh=mf.sharedMesh;
+            MeshRenderer mr=go.AddComponent<MeshRenderer>();
+            Shader sh=Shader.Find("Particles/Alpha Blended");
+            if(sh==null)sh=Shader.Find("Transparent/Diffuse");
+            if(sh!=null){
+                Material mat=new Material(sh);
+                mat.mainTexture=tex;
+                mat.SetColor("_TintColor",new Color(0.5f,0.5f,0.5f,1f));
+                mr.material=mat;
+            }
+        }catch(Exception e){Debug.LogWarning(e.Message);}
+    }
     public static Rect OverworldRect(int which){
         float sx=Screen.width/1280f, sy=Screen.height/720f;
         return which==0
