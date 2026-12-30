@@ -52,7 +52,7 @@ class Installer : Form {
         StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedSingle;
         MaximizeBox=false;AutoScaleMode=AutoScaleMode.Dpi;AutoScaleDimensions=new SizeF(96,96);
         ClientSize=new Size(678,417);
-        Caption("BASTARD BONDS     /     RU     •     1.0.1",30,24,610,24,10,gold,true);
+        Caption("BASTARD BONDS     /     RU     •     "+Setup.Version,30,24,610,24,10,gold,true);
         Caption("Русификатор",28,50,620,55,26,paper,true);
         Caption("Steam 1.2.9    ·    Язык меняется по F2 в главном меню",32,109,610,30,11,paper,false);
         Caption("Папка игры с BB.exe",32,163,610,24,10,paper,true);

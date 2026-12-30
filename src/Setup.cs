@@ -6,6 +6,7 @@ using Mono.Cecil.Cil;
 using System.Linq;
 
 class Setup {
+    public const string Version = "1.0.1";
     const string hash="EDD7989499A1CC1FA035B720D5C50E4CAF819ACA8F7071A6D3E153AA4DC8EA21";
     static string Hash(string path){
         using(var h=SHA256.Create()) using(var f=File.OpenRead(path))
@@ -107,7 +108,7 @@ class Setup {
             Directory.Delete(temp);
             if((remove||(!done && created)) && Directory.Exists(help) && !Directory.EnumerateFileSystemEntries(help).Any())Directory.Delete(help);
         }
-        return remove?"Оригинал восстановлен.":installed?"Перевод обновлён до 1.0.1.":"Перевод 1.0.1 установлен.";
+        return remove?"Оригинал восстановлен.":installed?"Перевод обновлён до "+Version+".":"Перевод "+Version+" установлен.";
     }
     static void Patch(string dir,string game,string tmp){
         int n=0;

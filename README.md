@@ -10,9 +10,9 @@
 [![Strings](https://img.shields.io/badge/Словарь-13%20098%20строк-22c55e?style=for-the-badge)](#что-переведено)
 [![Platform](https://img.shields.io/badge/Steam%201.2.9-Windows-1f2937?style=for-the-badge)](#установка-и-удаление)
 
-[![Windows checks](https://github.com/Ga4iGnida/BastardBonds-RU/actions/workflows/check.yml/badge.svg?branch=release/1.0.1)](https://github.com/Ga4iGnida/BastardBonds-RU/actions/workflows/check.yml)
+[![Windows checks](https://github.com/Ga4iGnida/BastardBonds-RU/actions/workflows/check.yml/badge.svg)](https://github.com/Ga4iGnida/BastardBonds-RU/actions/workflows/check.yml)
 
-[**Скачать BastardBonds-RU-1.0.1.zip**](https://github.com/Ga4iGnida/BastardBonds-RU/releases/latest) · [Скриншоты](#скриншоты) · [Установка](#установка-и-удаление) · [История версий](#история-версий)
+[**Скачать последнюю версию**](https://github.com/Ga4iGnida/BastardBonds-RU/releases/latest) · [Скриншоты](#скриншоты) · [Установка](#установка-и-удаление) · [История версий](#история-версий)
 
 </div>
 
@@ -125,6 +125,14 @@ Build.cmd "C:\Program Files (x86)\Steam\steamapps\common\Bastard Bonds"
 ## GitHub Actions
 
 [Windows checks](https://github.com/Ga4iGnida/BastardBonds-RU/actions/workflows/check.yml) запускается для веток release/**, запросов на слияние в main и вручную. Проверяет словарь и графику, собирает оба установщика, проверяет поиск переводов, отказ при недостающем PNG и содержимое ZIP. Для полной сборки BBRussian.dll и проверки в игре нужна локальная Steam-копия.
+
+### Выпуск по тегу
+
+Перед выпуском соберите изменённую BBRussian.dll через Build.cmd с локальной копией игры и добавьте её в коммит. На GitHub нет библиотек Steam. Оба установщика Actions собирает из исходников, подставляя версию из тега.
+
+Создайте новый тег формата vX.Y.Z на нужном коммите и отправьте его в origin. Например, для будущей версии 1.0.2 выполните `git tag v1.0.2`, затем `git push origin v1.0.2`. После проверок Windows и Linux Actions публикует ZIP, SHA-256 и список изменений. Повторный запуск оставляет существующий релиз без изменений.
+
+Ветки release/**, запросы на слияние в main и ручной запуск позволяют проверить упаковку без публикации. Для сборок без тега используется техническая версия 0.0.0.
 
 ## История версий
 

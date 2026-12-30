@@ -2,6 +2,7 @@ name: Windows checks
 on:
   push:
     branches: ['release/**']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -9,12 +10,31 @@ permissions:
   contents: read
 jobs:
   windows:
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: windows-2022
     timeout-minutes: 8
+    outputs:
+      digest: ${{ steps.package.outputs.digest }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Set installer version from tag or preview
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'v0.0.0' }
+          if ($tag -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Expected vX.Y.Z' }
+          $version = $tag.Substring(1)
+          foreach ($file in 'src/Installer.cs','src/Setup.cs') {
+            $code = Get-Content $file -Raw
+            if (!$code.Contains('Setup.Version') -and !$code.Contains('const string Version')) { throw $file }
+            if ($file -eq 'src/Setup.cs') {
+              $updated = $code -replace 'const string Version = "[0-9.]+";', ('const string Version = "' + $version + '";')
+              if (!$updated.Contains('const string Version = "' + $version + '";')) { throw 'Version stamp failed' }
+              Set-Content $file $updated -Encoding utf8 -NoNewline
+            }
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
       - name: Validate dictionary and graphics
         run: python ci/check.py
       - name: Compile both installers and test the dictionary engine
@@ -23,6 +43,67 @@ jobs:
           .\BuildInstaller.cmd
           if ($LASTEXITCODE) {throw 'Build failed'}
           .\ci\checks.ps1
-      - name: Check release file list and ZIP
+      - name: Build and verify ZIP and checksum
+        id: package
         shell: pwsh
-        run: .\ci\pack.ps1 -Destination "$env:RUNNER_TEMP\BastardBonds-RU.zip"
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          $name = "BastardBonds-RU-$env:VERSION.zip"
+          .\ci\pack.ps1 -Destination "$pwd\dist\$name"
+          $hash = (Get-FileHash "dist/$name").Hash.ToLowerInvariant()
+          "$hash  $name" | Set-Content "dist/$name.sha256" -Encoding ascii
+          "digest=$hash" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+  prepare:
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - name: Verify release assets on Linux
+        env:
+          DIGEST: ${{ needs.windows.outputs.digest }}
+        run: |
+          version=0.0.0
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="${GITHUB_REF_NAME#v}"; fi
+          zip="BastardBonds-RU-$version.zip"
+          echo "$DIGEST  $zip" | sha256sum --check
+          sha256sum --check "$zip.sha256"
+          unzip -t "$zip"
+  publish:
+    needs: [windows, prepare]
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created && !github.event.deleted
+    permissions:
+      contents: write
+    concurrency: release-${{ github.ref }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - name: Publish verified files for a new tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DIGEST: ${{ needs.windows.outputs.digest }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          zip="BastardBonds-RU-${tag#v}.zip"
+          echo "$DIGEST  $zip" | sha256sum --check
+          sha256sum --check "$zip.sha256"
+          test "$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" "$zip" "$zip.sha256" --verify-tag --generate-notes \
+            --title "Bastard Bonds RU $tag" \
+            --notes "Скачайте **$zip**, распакуйте целиком и запустите **Install.exe**. Для Steam 1.2.9 под Windows. Смена языка по **F2** в главном меню."
