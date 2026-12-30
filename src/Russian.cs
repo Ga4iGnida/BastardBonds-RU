@@ -134,7 +134,7 @@ public static class Russian {
         else if(res.StartsWith("Defendant: "))res="Подсудимый: "+res.Substring(11);
         else if(res.StartsWith("HP ") && res.Length>3 && Char.IsDigit(res[3]))res="ОЗ "+res.Substring(3);
         else if(res.StartsWith("Level ") && res.Length>6 && Char.IsDigit(res[6]))res="Уровень "+res.Substring(6);
-        res=res.Replace("Alleged-","Обвин. ").Replace("Alleged ","Обвин. ").Replace("Claim\nStronghold","Занять\nкрепость").Replace("Enter\nLocation","Войти в\nлокацию");
+        res=res.Replace("Alleged-","Обвин. ").Replace("Alleged ","Обвин. ").Replace("Claim\nStronghold","Занять\nкрепость").Replace("Enter\nLocation","Войти в\nлокацию").Replace("У вас есть none.","У вас их нет.").Replace("У вас есть none","У вас их нет");
         return res;
     }
     public static string Translate(string s){

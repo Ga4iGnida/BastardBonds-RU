@@ -8137,33 +8137,33 @@ c302c49351934574:33:952feb1af8e780f2	Луко успешно выгружен	ui
 69ad97bb739e8a7c:7:d32005c82d09acad	Обвин.	ui	E	manual
 f4cb954e69b6942c:9:a70773b7ab30f7a8	Остаток :	ui	F	manual
 f9797d246db47acc:7:018fad858ffdbd3d	Далее	ui	E	manual
-c92d7dbcc1fbfc5c:9:16d59fc3dddeafdb	Громила	ui	E	manual
-bb7bf1537dec7abe:6:8015dcdef8d4a8a4	Бунтовщик	ui	E	manual
-0eae517272417ce3:5:0eae517272417ce3	Вор	ui	E	manual
-dd79b381e133c29d:6:898eeeb1aaf431eb	Разбойник	ui	E	manual
-c58fed11f47a53f5:9:6408351e9a740355	Рэкетир	ui	E	manual
-f983a5246dbd1349:9:7be975bd00a4fb11	Спекулянт	ui	E	manual
-fd70dd12a9b5b129:12:a94f5f53618178b9	Вымогатель	ui	E	manual
-e4e56d46141c296d:7:a693474682e8ec5d	Еретик	ui	E	manual
-be0d24a4c9313946:8:39e9f200688cee92	Отступник	ui	E	manual
-4b27dbabbc424525:10:5e3d771304cd495a	Богохульник	ui	E	manual
-6af0cf75f9e22623:10:ebadf2e3ee5ee5ab	Осквернитель	ui	E	manual
-9e311d62c8bd0ee4:12:7dafc21b9f64ad3a	Кровосмеситель	ui	E	manual
-83cf978f908155d6:8:54963950fa47c223	Бесстыдник	ui	E	manual
-7161c8e29123e489:8:d25f3f501bc551fa	Содомит	ui	E	manual
-6af0be75f9e20940:8:4d6d21d74ca45a2b	Дезертир	ui	E	manual
-8e855b943af92949:6:25c3c1e03560e9df	Вандал	ui	E	manual
-d8826456286d9b41:9:b15fe0df172aec51	Мошенник	ui	E	manual
-4b5dd0abbc6fc1e4:11:3e3b445d5db1cf98	Шантажист	ui	E	manual
-e768e8afb3fb4470:6:3287648ed3f48f66	Фальсификатор	ui	E	manual
-90b9e5145aa437e4:5:90b9e5145aa437e4	Шарлатан	ui	E	manual
-1f7ed41195fe75cc:6:82f811e1df6207a8	Насильник	ui	E	manual
-c406778de14ca27e:9:231bf48ed6dc5ef9	Похититель	ui	E	manual
-18f4166bce09aa60:6:706c2b2f1a6bfc96	Работорговец	ui	E	manual
-8ed2782d8edd576a:8:2b7d33441d37a407	Похититель людей	ui	E	manual
-56792eb63825adc6:8:38f2cf2357e049ba	Поджигатель	ui	E	manual
-081e23a524c26d3c:9:93aef529e45ba9b0	Чернокнижник	ui	E	manual
-83b95b1ea5b85766:11:ade641bc4c2b9898	Некромант	ui	E	manual
+c92d7dbcc1fbfc5c:9:16d59fc3dddeafdb	Громила	ui	F	manual
+bb7bf1537dec7abe:6:8015dcdef8d4a8a4	Бунтовщик	ui	F	manual
+0eae517272417ce3:5:0eae517272417ce3	Вор	ui	F	manual
+dd79b381e133c29d:6:898eeeb1aaf431eb	Разбойник	ui	F	manual
+c58fed11f47a53f5:9:6408351e9a740355	Рэкетир	ui	F	manual
+f983a5246dbd1349:9:7be975bd00a4fb11	Спекулянт	ui	F	manual
+fd70dd12a9b5b129:12:a94f5f53618178b9	Вымогатель	ui	F	manual
+e4e56d46141c296d:7:a693474682e8ec5d	Еретик	ui	F	manual
+be0d24a4c9313946:8:39e9f200688cee92	Отступник	ui	F	manual
+4b27dbabbc424525:10:5e3d771304cd495a	Богохульник	ui	F	manual
+6af0cf75f9e22623:10:ebadf2e3ee5ee5ab	Осквернитель	ui	F	manual
+9e311d62c8bd0ee4:12:7dafc21b9f64ad3a	Кровосмеситель	ui	F	manual
+83cf978f908155d6:8:54963950fa47c223	Бесстыдник	ui	F	manual
+7161c8e29123e489:8:d25f3f501bc551fa	Содомит	ui	F	manual
+6af0be75f9e20940:8:4d6d21d74ca45a2b	Дезертир	ui	F	manual
+8e855b943af92949:6:25c3c1e03560e9df	Вандал	ui	F	manual
+d8826456286d9b41:9:b15fe0df172aec51	Мошенник	ui	F	manual
+4b5dd0abbc6fc1e4:11:3e3b445d5db1cf98	Шантажист	ui	F	manual
+e768e8afb3fb4470:6:3287648ed3f48f66	Фальсификатор	ui	F	manual
+90b9e5145aa437e4:5:90b9e5145aa437e4	Шарлатан	ui	F	manual
+1f7ed41195fe75cc:6:82f811e1df6207a8	Насильник	ui	F	manual
+c406778de14ca27e:9:231bf48ed6dc5ef9	Похититель	ui	F	manual
+18f4166bce09aa60:6:706c2b2f1a6bfc96	Работорговец	ui	F	manual
+8ed2782d8edd576a:8:2b7d33441d37a407	Похититель людей	ui	F	manual
+56792eb63825adc6:8:38f2cf2357e049ba	Поджигатель	ui	F	manual
+081e23a524c26d3c:9:93aef529e45ba9b0	Чернокнижник	ui	F	manual
+83b95b1ea5b85766:11:ade641bc4c2b9898	Некромант	ui	F	manual
 acf60dcc2b1039df:4:acf60dcc2b1039df	ОЗ :	ui	F	manual
 272cbd92fbe8607c:6:796666c20bdb96f2	Ход :	ui	F	manual
 afcd9a3b099f8ef0:7:eb7cda3c23d00ebe	Груз :	ui	F	manual
@@ -8323,7 +8323,7 @@ c7069bfc05923b1c:33:faa766e9b7fa9d43	погибает.\nПравосудие с�
 cb4da3e232a5bc25:63:bded67030b18b911	Кнопки на месте. Экран окончания игры успешно создан.	ui	F	manual
 3f29a6a7be73eca9:18:bbdd9b8af4cecd9e	Обновление файла сохранения	ui	F	manual
 3f29a6a7be73eca9:12:feba5df5c20391e1	Правка карты	ui	E	manual
-cb4da1e232a5b8bf:11:0a4d3a0826eb2450	Жопогрыз	ui	E	manual
+cb4da1e232a5b8bf:11:0a4d3a0826eb2450	Жопогрыз	ui	F	manual
 86179da4db1565b3:8:4e6e3563665a53b2	Изучено	ui	E	manual
 8d9c9e2965af63fe:72:ec7ccc1f493f30ca	Ваш уровень вырос!\nРаспределите очки навыков, прежде чем идти дальше.	ui	F	manual
 afb6d9fff267fb12:12:d175a02a814f0ee3	Имя, уровень 1	ui	E	manual
@@ -9395,6 +9395,10 @@ dcc5b1391c419430:14:2e0881f007d0c5ab	Актив. защита	custom	F	manual
 526eb911b28d5e65:10:1a5b170388343f60	Рангда	custom	F	manual
 4960c6a7c4adc8f6:11:1f47c7d9ceff57f8	Пол и Бато	custom	F	manual
 67fa9b5e4a3a6860:18:f9beb6f96c3f9cfc	Борегар и Грант	custom	F	manual
+8c6d25950915820f:21:7565d5905c849170	ЛКМ и ПКМ	custom	F	manual
+4dde811e86af67ba:37:56d43cfd7a726c43	Нужен обычный ключ. У вас их нет.	custom	F	manual
+4dde811e86af67ba:32:6839fa6d267e1c79	Нужен редкий ключ. У вас их нет.	custom	F	manual
+4dde811e86af67ba:36:0cc8909d53d7d28b	Нужен ценный ключ. У вас их нет.	custom	F	manual
 385b69d42486335c:49:1e4c2be54adb72ec	«Ха! Я смотрю, ты это уже обдумал.»	custom	F	manual
 abc502f7dadfac39:109:cc4126c571fb2b85	«Скоро стемнеет, и мне пора будет закрываться. Но у меня ещё остался последний поднос бутербродов».	custom	F	manual
 50634a40e23813bb:107:424b21d4a6c40205	Скоро стемнеет, и мне пора будет закрываться. Но у меня ещё остался последний поднос бутербродов.	custom	F	manual
