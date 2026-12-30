@@ -177,8 +177,17 @@ public static class Russian {
                .Replace("— he говорит,","— говорит он,").Replace("— she говорит,","— говорит она,")
                .Replace("— he says.","— говорит он.").Replace("— she says.","— говорит она.").Replace("— they say.","— говорят они.")
                .Replace("— he says,","— говорит он,").Replace("— she says,","— говорит она,")
+               .Replace("— he добавляет.","— добавляет он.").Replace("— she добавляет.","— добавляет она.")
+               .Replace(" he добавляет."," он добавляет.").Replace(" she добавляет."," она добавляет.")
                .Replace(" he говорит."," говорит он.").Replace(" she говорит."," говорит она.")
-               .Replace(" he спрашивает."," спрашивает он.").Replace(" she спрашивает."," спрашивает она.");
+               .Replace(" he говорит,"," говорит он,").Replace(" she говорит,"," говорит она,")
+               .Replace(" he спрашивает."," спрашивает он.").Replace(" she спрашивает."," спрашивает она.")
+               .Replace("а he кажется,","а он, кажется,").Replace("а she кажется,","а она, кажется,")
+               .Replace(" he кажется,"," он, кажется,").Replace(" she кажется,"," она, кажется,")
+               .Replace("что he не ошибается.","что он прав.").Replace("что she не ошибается.","что она права.")
+               .Replace("shakes his головой","качает головой").Replace("shakes her головой","качает головой").Replace("shakes their головой","качают головой")
+               .Replace("дрожит his головой","качает головой").Replace("дрожит her головой","качает головой").Replace("дрожит their головой","качают головой")
+               .Replace("ты and ","ты и ").Replace("Вы and ","Вы и ");
         const string brandPrefix="Отныне и навек вы — ";
         int br=res.IndexOf(brandPrefix);
         if(br>=0){
